@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, BookOpen, PenLine } from "lucide-react";
 import type { LeadershipDTO } from "@/types/database";
 import { DIRECTOR_WELCOME } from "@/lib/constants/leadership";
 import { openLeadershipProfile } from "@/components/profile-modal";
-import { LeadershipAvatar } from "@/components/leadership-avatar";
+import { leadershipInitials } from "@/components/leadership-avatar";
 import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
@@ -40,16 +41,37 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
           >
             <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 rounded-t-3xl bg-gradient-to-r from-[#173377] via-[#0C76B4] to-[#D6A419]" />
 
-            <div className="flex flex-wrap items-center gap-4">
-              <LeadershipAvatar member={member} tone="directorate" className="h-16 w-16" monogramClassName="text-xl" />
-              <div>
+            <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
+              {/* Featured portrait — large enough to see him properly at normal zoom */}
+              <span className="relative block h-64 w-52 shrink-0 overflow-hidden rounded-2xl shadow-lg ring-2 ring-[#D6A419]/60 sm:h-72 sm:w-56">
+                {member.imageUrl ? (
+                  <Image
+                    src={member.imageUrl}
+                    alt={`Portrait of ${member.fullName}, Director of the University of Port Harcourt Foundation`}
+                    fill
+                    sizes="(max-width: 640px) 208px, 224px"
+                    className="object-cover object-[50%_12%]"
+                  />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center bg-[#173377] font-serif text-5xl font-black text-[#D6A419]">
+                    {leadershipInitials(member.fullName)}
+                  </span>
+                )}
+              </span>
+              <div className="min-w-0 sm:pt-2">
                 <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6A419]">
                   The Director&apos;s Welcome
                 </p>
-                <h3 className="mt-0.5 font-serif text-xl leading-tight text-[#173377]">{member.fullName}</h3>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <h3 className="mt-1 font-serif text-2xl leading-tight text-[#173377]">{member.fullName}</h3>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Director, University of Port Harcourt Foundation
                 </p>
+                {member.credentials ? (
+                  <p className="mt-2 text-[11px] font-semibold tracking-wide text-slate-400">{member.credentials}</p>
+                ) : null}
+                {member.tenure ? (
+                  <p className="mt-2 text-xs italic text-slate-400">{member.tenure}</p>
+                ) : null}
               </div>
             </div>
 
