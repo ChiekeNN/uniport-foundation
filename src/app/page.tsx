@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Award,
@@ -19,6 +20,7 @@ import { CampaignCard } from "@/components/campaign-card";
 import { Badge, Button, SectionHeading, Card } from "@/components/ui";
 import { STRATEGIC_2026 } from "@/lib/constants/leadership";
 import { GovernanceSection } from "@/components/governance-section";
+import { DirectorWelcome } from "@/components/director-welcome";
 
 export const revalidate = 60;
 
@@ -82,6 +84,7 @@ export default async function HomePage() {
     getLeadership(),
   ]);
   const display = featured.length ? featured : all.slice(0, 3);
+  const director = leaders.find((m) => m.group === "DIRECTORATE");
 
   return (
     <div>
@@ -133,6 +136,34 @@ export default async function HomePage() {
               {formatNgn(stats.totalRaisedNgn)} raised across {stats.activeCampaigns} active campaigns •{" "}
               {stats.totalDonors.toLocaleString()} verified donors
             </p>
+            {director ? (
+              <a
+                href="#director-welcome"
+                className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full border border-white/25 bg-white/10 py-1.5 pl-1.5 pr-4 text-left backdrop-blur transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A419]"
+                aria-label="Read the Director's welcome letter"
+              >
+                {director.imageUrl ? (
+                  <Image
+                    src={director.imageUrl}
+                    alt=""
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 shrink-0 rounded-full object-cover object-[50%_15%] ring-2 ring-[#D6A419]"
+                  />
+                ) : (
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D6A419] font-serif text-xs font-black text-[#173377] ring-2 ring-[#D6A419]">
+                    FN
+                  </span>
+                )}
+                <span className="leading-tight">
+                  <span className="block text-sm font-bold text-white">{director.fullName} welcomes you</span>
+                  <span className="block text-xs text-white/70">
+                    Director, UPHF — read his welcome{" "}
+                    <ArrowRight className="inline h-3.5 w-3.5 align-[-2px] text-[#D6A419] transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </span>
+              </a>
+            ) : null}
           </div>
 
           <Card className="animate-fade-up-2 border-white/10 bg-white/[0.07] p-6 backdrop-blur text-white !bg-white/10">
@@ -165,6 +196,9 @@ export default async function HomePage() {
           </Card>
         </div>
       </section>
+
+      {/* DIRECTOR'S WELCOME — sealed letter visitors open themselves */}
+      <DirectorWelcome member={director} />
 
       {/* IMPACT STRIP */}
       <section className="border-b border-slate-200 bg-white">
