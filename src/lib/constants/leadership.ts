@@ -47,7 +47,7 @@ export const LEADERSHIP_GROUPS: {
     id: "ADVISORY_BOARD",
     label: "Advisory Board",
     caption:
-      "Distinguished advisers to the Foundation — counsel and oversight, seated under the Institutional Patron. Portraits to follow.",
+      "Distinguished advisers to the Foundation — counsel and oversight, seated under the Institutional Patron.",
   },
   {
     id: "DIRECTORATE",
