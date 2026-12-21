@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Mail, MailOpen, PenLine } from "lucide-react";
+import { ArrowRight, BookOpen, MailOpen, PenLine } from "lucide-react";
 import type { LeadershipDTO } from "@/types/database";
 import { DIRECTOR_WELCOME } from "@/lib/constants/leadership";
 import { openLeadershipProfile } from "@/components/profile-modal";
@@ -14,15 +14,17 @@ import { cn } from "@/lib/utils";
 /**
  * The Director's welcome, delivered as a letter.
  * ---------------------------------------------
- * Visitors meet a sealed envelope addressed to them — gold seal, stamp with
- * the Director's portrait and all — and break the seal to read Prof. Friday
- * Nwafor's welcome: a documentary filmmaker's invitation to take part in
- * UNIPORT's story. Sealing it again returns to the envelope; actions inside
- * the letter open the Director's full profile or route into campaigns.
+ * The letter is OPEN by default: Prof. Friday Nwafor's welcome is simply
+ * there for every visitor to read — no interaction required (it even renders
+ * server-side). The envelope ritual survives as the gold wax seal on the
+ * letter: tap it to seal the letter back into its addressed envelope
+ * (portrait stamp and all), tap the envelope's seal to break it open again.
+ * Actions inside the letter open the Director's full profile or route into
+ * campaigns.
  * Rendered on the homepage (below the hero) and at the top of /about.
  */
 export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   if (!member) return null;
 
   const letterId = "director-welcome-letter";
@@ -39,7 +41,7 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             Documentary filmmaker by craft, Director of this Foundation by calling — Prof. Friday
-            Nwafor has left a note for every visitor. Break the seal:
+            Nwafor has left a note for every visitor. It sits open below — no seal to break, nothing to figure out. (Romantics may tap the gold seal to seal it back into its envelope, then break it open again, just for the pleasure of it.)
           </p>
         </div>
 
@@ -117,11 +119,11 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
             <article
               id={letterId}
               aria-label={`Welcome letter from ${member.fullName}`}
-              className="animate-profile-in relative overflow-hidden rounded-3xl bg-[#FFFEF8] p-7 shadow-2xl ring-1 ring-[#D6A419]/40 sm:p-10"
+              className="animate-profile-in relative rounded-3xl bg-[#FFFEF8] p-7 shadow-2xl ring-1 ring-[#D6A419]/40 sm:p-10"
             >
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#173377] via-[#0C76B4] to-[#D6A419]" />
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 rounded-t-3xl bg-gradient-to-r from-[#173377] via-[#0C76B4] to-[#D6A419]" />
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <LeadershipAvatar member={member} tone="directorate" className="h-16 w-16" monogramClassName="text-xl" />
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6A419]">
@@ -137,9 +139,18 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
                   onClick={() => setOpen(false)}
                   aria-expanded={true}
                   aria-controls={letterId}
-                  className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-500 transition hover:border-[#D6A419] hover:text-[#173377] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A419]"
+                  aria-label="Seal the letter back into its envelope"
+                  title="Seal the letter back into its envelope"
+                  className="group absolute -top-8 left-1/2 z-10 -translate-x-1/2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A419] focus-visible:ring-offset-4 rounded-full"
                 >
-                  <Mail className="h-3.5 w-3.5" /> Seal it back
+                  <span className="flex h-16 w-16 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#F0D488] via-[#D6A419] to-[#8A6300] shadow-lg ring-4 ring-white transition-transform duration-300 group-hover:scale-110 sm:h-[4.5rem] sm:w-[4.5rem]">
+                    <span className="font-serif text-base font-black leading-none text-[#173377] sm:text-lg">
+                      {leadershipInitials(member.fullName)}
+                    </span>
+                    <span className="mt-1 text-[7px] font-bold uppercase tracking-[0.24em] text-[#173377]/70">
+                      RC 61670
+                    </span>
+                  </span>
                 </button>
               </div>
 
