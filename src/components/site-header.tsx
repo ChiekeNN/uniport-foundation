@@ -29,7 +29,7 @@ export function SiteHeader() {
         className="h-[3px] w-full bg-gradient-to-r from-[#049949] via-[#1AA9E5] to-[#173377]"
       />
       {/* Top utility bar */}
-      <div className="bg-[#173377] text-white">
+      <div className="hidden bg-[#173377] text-white sm:block">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] sm:text-xs">
           <p className="flex items-center gap-1.5 font-medium tracking-wide">
             <ShieldCheck className="h-3.5 w-3.5 text-[#D6A419]" />

@@ -100,9 +100,9 @@ export default async function HomePage() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 md:py-24 lg:grid-cols-[1.2fr_0.8fr] items-center">
           <div className="animate-fade-up">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="gold">RC 61670 • Fiduciary Trust</Badge>
-              <Badge tone="green">Est. 2002 • Incorporated 2013</Badge>
-              <Badge tone="slate">Golden Jubilee Era • 2026</Badge>
+              <Badge tone="onDark">RC 61670 • Fiduciary Trust</Badge>
+              <Badge tone="onDark">Est. 2002 • Incorporated 2013</Badge>
+              <Badge tone="onDark">Golden Jubilee Era • 2026</Badge>
             </div>
             <h1 className="mt-5 font-serif text-4xl leading-[1.12] md:text-5xl lg:text-[3.4rem]">
               Advancing Academic Excellence Through{" "}

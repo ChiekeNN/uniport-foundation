@@ -58,7 +58,7 @@ export function Badge({
   className,
 }: {
   children: ReactNode;
-  tone?: "navy" | "gold" | "slate" | "green";
+  tone?: "navy" | "gold" | "slate" | "green" | "onDark";
   className?: string;
 }) {
   const tones: Record<string, string> = {
@@ -66,6 +66,8 @@ export function Badge({
     gold: "bg-[#D6A419]/15 text-[#7a5f14] border-[#D6A419]/40",
     slate: "bg-slate-100 text-slate-700 border-slate-200",
     green: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    // White text for navy/photo heroes — the light tones above wash out on dark.
+    onDark: "border-white/40 bg-white/10 text-white backdrop-blur",
   };
   return (
     <span
