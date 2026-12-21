@@ -18,6 +18,7 @@ import { Badge, Card, SectionHeading } from "@/components/ui";
 import { STRATEGIC_2026 } from "@/lib/constants/leadership";
 import { GovernanceSection } from "@/components/governance-section";
 import { DirectorSpotlight } from "@/components/director-spotlight";
+import { DirectorWelcome } from "@/components/director-welcome";
 
 export const revalidate = 120;
 export const metadata = { title: "About UPHF" };
@@ -63,6 +64,9 @@ export default async function AboutPage() {
           </p>
         </div>
       </section>
+
+      {/* THE DIRECTOR'S WELCOME — sealed letter at the top of the page */}
+      <DirectorWelcome member={director} />
 
       <section className="mx-auto max-w-7xl px-4 py-14 md:py-18">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">

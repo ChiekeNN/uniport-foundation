@@ -268,3 +268,21 @@ export const STRATEGIC_2026 = {
   milestone: "Golden Jubilee",
   hostCommunities: ["Choba", "Aluu", "Akpor"],
 } as const;
+
+/**
+ * The Director's welcome to website visitors, presented as a sealed letter
+ * (`DirectorWelcome`) on the homepage and /about. Framed in Prof. Nwafor's
+ * voice as a documentary filmmaker — the Foundation as a story still being
+ * written, and every visitor invited into it.
+ */
+export const DIRECTOR_WELCOME = {
+  greeting: "Welcome — to a story still being written.",
+  paragraphs: [
+    "My name is Friday Nwafor. I am a Professor of Documentary Film, and for nearly two decades my craft has been to find the human story inside every subject. Today I invite you to see the University of Port Harcourt Foundation the same way: not as an institution simply asking for donations, but as a documentary unfolding in real time. Its subjects are our students, its plot is access to education — and every gift is a scene that changes where the story goes next.",
+    "Since 2013, this Foundation — an independent trust registered as RC 61670 — has stewarded gifts into scholarships that keep brilliant students in class, endowments that give knowledge a permanent home, and laboratories and lecture spaces where the next generation learns. Every naira is ring-fenced, independently audited, and reported back to you. That accountability is not paperwork; it is our covenant with you.",
+    "Whether you are one of our more than 300,000 Uniques at home or abroad, a company with a conscience, or a friend meeting UNIPORT for the very first time — there is a place for you in this story. Pull up a chair at the University Advancement Centre, Delta Park, and lend your voice, your network, or your gift. Let us finish this documentary the way every good one deserves to end: with lives visibly, verifiably changed.",
+  ],
+  closing: "With gratitude, and an open invitation —",
+  signature: "Friday Nwafor",
+  ps: "When you are ready to play your part, begin with the Golden Jubilee Endowment Fund. The next scene is yours to write.",
+} as const;
