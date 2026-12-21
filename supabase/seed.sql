@@ -97,10 +97,10 @@ values
     '20260004-0000-4000-a000-000000000004',
     'Prof. Friday Nwafor',
     'BA (Theatre Arts) · MA (Film Studies) · PhD (Film Studies) · DGN · FTA',
-    'Director, University of Port Harcourt Foundation (UPHF)',
+    'Executive Director, University of Port Harcourt Foundation (UPHF)',
     'DIRECTORATE', 'DIRECTORATE',
     'Professor of Documentary Film and pioneer Head of the Department of Film and Multimedia Studies at UNIPORT. A full Professor since 2020 who has taught for 19 years, he now leads the Foundation from the University Advancement Centre, Delta Park — driving endowment growth, alumni relations, corporate CSR partnerships, and donor stewardship.',
-    'Director, UPHF · 2025/2026 – present', 4, true
+    'Executive Director, UPHF · 2025/2026 – present', 4, true
   ),
   -- ── INSTITUTIONAL HERITAGE · DIRECTORS OF THE FOUNDATION (LINE OF SUCCESSION) ──
   (

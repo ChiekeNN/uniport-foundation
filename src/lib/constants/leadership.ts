@@ -79,14 +79,14 @@ export const LEADERSHIP_2026: LeadershipDTO[] = [
     slug: "friday-nwafor",
     fullName: "Prof. Friday Nwafor",
     credentials: "BA (Theatre Arts) · MA (Film Studies) · PhD (Film Studies) · DGN · FTA",
-    role: "Director, University of Port Harcourt Foundation (UPHF)",
+    role: "Executive Director, University of Port Harcourt Foundation (UPHF)",
     category: "DIRECTORATE",
     group: "DIRECTORATE",
     tagline:
       "Professor of Documentary Film · Pioneer Head, Film & Multimedia Studies · Fellow, Directors Guild of Nigeria (DGN)",
     bio: "Professor of Documentary Film and pioneer Head of the Department of Film and Multimedia Studies at UNIPORT. A full Professor since 2020 who has taught for 19 years, he now leads the Foundation from the University Advancement Centre, Delta Park — driving endowment growth, alumni relations, corporate CSR partnerships, and donor stewardship.",
     fullBio: [
-      "Friday Nwafor is a Professor of Documentary Film at the University of Port Harcourt. He holds a BA in Theatre Arts, an MA in Film Studies (Documentary) and a PhD in Film Studies (Documentary). He is the pioneer Head of the Department of Film and Multimedia Studies in the Faculty of Communication and Media Studies, University of Port Harcourt — and the current Director of the University of Port Harcourt Foundation. He has served as Director of the Institute of Arts and Culture, Chairman of the Renovation of Campus Residences, and President of the Senior Staff Club, University of Port Harcourt.",
+      "Friday Nwafor is a Professor of Documentary Film at the University of Port Harcourt. He holds a BA in Theatre Arts, an MA in Film Studies (Documentary) and a PhD in Film Studies (Documentary). He is the pioneer Head of the Department of Film and Multimedia Studies in the Faculty of Communication and Media Studies, University of Port Harcourt — and the current Executive Director of the University of Port Harcourt Foundation. He has served as Director of the Institute of Arts and Culture, Chairman of the Renovation of Campus Residences, and President of the Senior Staff Club, University of Port Harcourt.",
       "He was appointed a full Professor in 2020 and has taught full-time for 19 years. He has successfully supervised six PhDs and ten MAs to completion and is currently supervising five PhDs and more than ten MAs. He is an editor of several journals and widely published in reputable national and international journals and books. He serves as an External Examiner and Professorial Assessor to five Nigerian universities.",
       "Beyond the University, Professor Nwafor has served in numerous leadership and national-service roles: member of the Committee on Housing of the Governing Council of the University of Port Harcourt; Chairman of the National Association of Nigeria Theatre Arts Practitioners (NANTAP), Rivers State Chapter; Chairman of the Movie Practitioners Council Working Committee on Harmonisation, Rivers State Chapter; Supervisor/Coordinator of the Rivers State Cultural Festival (CARNIRIV) throughout the years it lasted; and a member of the adjudication team at the National Council for Arts and Culture (NCAC) Cultural Festival (NAFEST), hosted by Lagos State in 2022. He was Group Leader for the Ministry of Education, Rivers State Secondary School Enumeration Committee (2021) and a Collation Officer for the Independent National Electoral Commission (INEC). He is a Fellow of NANTAP and a Fellow of the Directors Guild of Nigeria (DGN).",
     ],
@@ -114,7 +114,7 @@ export const LEADERSHIP_2026: LeadershipDTO[] = [
       { value: "6 PhDs", label: "Supervised to completion · 5 in progress" },
       { value: "10 MAs", label: "Supervised to completion · 10+ in progress" },
     ],
-    tenure: "Director, UPHF · 2025/2026 – present",
+    tenure: "Executive Director, UPHF · 2025/2026 – present",
     imageUrl: "/leadership/friday-nwafor.jpg",
     displayOrder: 4,
   },
@@ -270,7 +270,7 @@ export const STRATEGIC_2026 = {
 } as const;
 
 /**
- * The Director's welcome to website visitors, presented as a sealed letter
+ * The Executive Director's welcome to website visitors, presented as a letter
  * (`DirectorWelcome`) on the homepage and /about. Framed in Prof. Nwafor's
  * voice as a documentary filmmaker — the Foundation as a story still being
  * written, and every visitor invited into it.
