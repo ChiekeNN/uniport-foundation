@@ -109,7 +109,7 @@ export default async function AboutPage() {
                 <strong>Prof. Chukwudi Ochi Onyeaso</strong>,{" "}
                 <strong>Prof. Leo C. Osuji</strong> and{" "}
                 <strong>Prof. Uzoma D. Chima</strong> — with{" "}
-                <strong>Prof. Friday Nwafor</strong> as the current Director, listed
+                <strong>Prof. Friday Nwafor</strong> as the current Executive Director, listed
                 in the University&apos;s 36th Combined Convocation Brochure (June
                 2026). Terms before 2020 are approximate, drawn from convocation
                 brochures and official institutional briefings.

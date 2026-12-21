@@ -25,7 +25,7 @@ export function DirectorSpotlight({ member }: { member?: LeadershipDTO }) {
           {member.imageUrl ? (
             <Image
               src={member.imageUrl}
-              alt={`Portrait of ${member.fullName}, Director of the University of Port Harcourt Foundation, in academic regalia`}
+              alt={`Portrait of ${member.fullName}, Executive Director of the University of Port Harcourt Foundation, in academic regalia`}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 42vw"
@@ -34,7 +34,7 @@ export function DirectorSpotlight({ member }: { member?: LeadershipDTO }) {
           ) : null}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1E4B]/85 via-[#0B1E4B]/25 to-transparent p-5 pt-14 text-white">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6A419]">
-              Director, University of Port Harcourt Foundation (RC 61670)
+              Executive Director, University of Port Harcourt Foundation (RC 61670)
             </p>
             <p className="mt-1 font-serif text-xl">{member.fullName}</p>
           </div>
@@ -44,7 +44,7 @@ export function DirectorSpotlight({ member }: { member?: LeadershipDTO }) {
         {/* Profile summary */}
         <div className="bg-white p-7 md:p-10">
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-[#D6A419]">
-            <GraduationCap className="h-4 w-4" /> Meet the Director
+            <GraduationCap className="h-4 w-4" /> Meet the Executive Director
           </p>
           <h2
             id="director-spotlight-heading"
@@ -89,7 +89,7 @@ export function DirectorSpotlight({ member }: { member?: LeadershipDTO }) {
               href={`/about/leadership/${member.slug}`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#173377]/25 px-5 py-3 text-sm font-semibold text-[#173377] transition hover:border-[#D6A419] hover:text-[#0C76B4]"
             >
-              Director profile page <ArrowRight className="h-4 w-4" />
+              Executive Director profile page <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <p className="mt-4 text-xs italic text-slate-400">

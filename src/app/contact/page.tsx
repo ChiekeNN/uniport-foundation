@@ -29,7 +29,7 @@ export default function ContactPage() {
           <Card className="p-6 bg-[#173377] !border-[#173377] text-white">
             <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#D6A419]">Routing promise</p>
             <p className="mt-2 text-sm leading-relaxed text-white/85">
-              <strong>Major Gift / Endowment</strong> → Director, Advancement Centre<br />
+              <strong>Major Gift / Endowment</strong> → Executive Director, Advancement Centre<br />
               <strong>Corporate CSR / Partnership</strong> → Linkages desk<br />
               <strong>Scholarship Sponsorship</strong> → Scholarships desk<br />
               <strong>Alumni Chapter</strong> → Alumni relations desk<br />

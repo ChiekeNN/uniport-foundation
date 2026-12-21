@@ -26,7 +26,7 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
       <div className="mx-auto max-w-7xl px-4 py-14 md:py-16">
         <div className="mx-auto max-w-3xl text-center">
           <p className="flex items-center justify-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-[#D6A419]">
-            <PenLine className="h-4 w-4" /> From the Director&apos;s Desk
+            <PenLine className="h-4 w-4" /> From the Executive Director&apos;s Desk
           </p>
           <h2 id="director-welcome-heading" className="mt-3 font-serif text-3xl md:text-4xl text-[#173377] leading-tight">
             A welcome, before anything else.
@@ -47,7 +47,7 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
                 {member.imageUrl ? (
                   <Image
                     src={member.imageUrl}
-                    alt={`Portrait of ${member.fullName}, Director of the University of Port Harcourt Foundation`}
+                    alt={`Portrait of ${member.fullName}, Executive Director of the University of Port Harcourt Foundation`}
                     fill
                     sizes="(max-width: 640px) 208px, 224px"
                     className="object-cover object-[50%_12%]"
@@ -60,11 +60,11 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
               </span>
               <div className="min-w-0 sm:pt-2">
                 <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6A419]">
-                  The Director&apos;s Welcome
+                  The Executive Director&apos;s Welcome
                 </p>
                 <h3 className="mt-1 font-serif text-2xl leading-tight text-[#173377]">{member.fullName}</h3>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Director, University of Port Harcourt Foundation
+                  Executive Director, University of Port Harcourt Foundation
                 </p>
                 {member.credentials ? (
                   <p className="mt-2 text-[11px] font-semibold tracking-wide text-slate-400">{member.credentials}</p>
@@ -109,7 +109,7 @@ export function DirectorWelcome({ member }: { member?: LeadershipDTO }) {
 
             <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-6">
               <Button variant="navy" onClick={() => openLeadershipProfile(member.slug)}>
-                <BookOpen className="h-4 w-4" /> Meet the Director
+                <BookOpen className="h-4 w-4" /> Meet the Executive Director
               </Button>
               <Link
                 href="/campaigns"
