@@ -226,7 +226,7 @@ export function GovernanceSection({
       {heritage.length ? (
         <div id={anch("PAST_DIRECTORS")} className="mt-14 scroll-mt-28">
           <h3 className="font-serif text-2xl text-[#173377]">
-            4. Directors of the Foundation (2013–Present)
+            4. Executive Directors of the Foundation (2013–Present)
           </h3>
           <p className="mt-2 max-w-3xl text-sm text-slate-600">{captionFor("PAST_DIRECTORS")}</p>
 
