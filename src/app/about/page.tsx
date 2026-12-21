@@ -49,8 +49,8 @@ export default async function AboutPage() {
       <section className="bg-[#173377] text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="gold">About the Foundation • RC 61670</Badge>
-            <Badge tone="green">Golden Jubilee Era • 2026 Administration</Badge>
+            <Badge tone="onDark">About the Foundation • RC 61670</Badge>
+            <Badge tone="onDark">Golden Jubilee Era • 2026 Administration</Badge>
           </div>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl leading-tight">
             From the “UNIPORT Miracle” to a perpetual fiduciary trust.
