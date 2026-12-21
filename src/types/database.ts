@@ -59,8 +59,15 @@ export type LeadershipGroup =
   | "PAST_DIRECTORS";
 export type LeadershipCategory = "TRUSTEE" | "DIRECTORATE" | "HERITAGE";
 
+export interface LeadershipProfileStat {
+  value: string;
+  label: string;
+}
+
 export interface LeadershipDTO {
   id: string;
+  /** URL-safe identifier, e.g. "friday-nwafor" — powers ?member= deep links and /about/leadership/[slug]. */
+  slug: string;
   fullName: string;
   /** Post-nominal credentials, e.g. "BDS, FWACS, FMCDS" (null when not published). */
   credentials: string | null;
@@ -68,7 +75,21 @@ export interface LeadershipDTO {
   category: LeadershipCategory;
   /** 2026 governance grouping — the authoritative grouping for UI rendering. */
   group: LeadershipGroup;
+  /** Short teaser shown on governance cards and the line of succession. */
   bio: string;
+  /** Optional one-line lede shown at the top of the full profile. */
+  tagline?: string | null;
+  /**
+   * Long-form biography paragraphs for the "Read full profile" view.
+   * Falls back to `[bio]` when a member has no extended profile yet.
+   * Repo-managed in `src/lib/constants/leadership.ts` (merged by id in
+   * `getLeadership`), so it works before/without a database column.
+   */
+  fullBio?: string[];
+  /** Scannable appointments, honours and distinguished-service items. */
+  highlights?: string[];
+  /** Headline numbers rendered as stat callouts on the profile. */
+  stats?: LeadershipProfileStat[];
   tenure: string | null;
   imageUrl: string | null;
   displayOrder: number;

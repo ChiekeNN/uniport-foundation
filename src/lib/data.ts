@@ -15,6 +15,7 @@ import type {
   StewardshipReportDTO,
 } from "@/types/database";
 import { FALLBACK_CAMPAIGNS, FALLBACK_LEADERSHIP, FALLBACK_REPORTS, FALLBACK_WALL } from "./fallback";
+import { LEADERSHIP_2026, leadershipSlug } from "./constants/leadership";
 
 function toCampaignDTO(row: typeof campaigns.$inferSelect): CampaignDTO {
   let tiers: NamingTier[] = [];
@@ -86,16 +87,25 @@ export async function getLeadership(): Promise<LeadershipDTO[]> {
     return rows.map((r) => {
       const category = (r.category ?? "TRUSTEE") as LeadershipDTO["category"];
       const group = (r.group ?? (category === "DIRECTORATE" ? "DIRECTORATE" : "BOARD_OF_TRUSTEES")) as LeadershipDTO["group"];
+      // Extended profile content (long biography, highlights, stats, portrait)
+      // is repo-managed in LEADERSHIP_2026 and merged by deterministic id, so
+      // profiles stay rich even against a database seeded with the short fields.
+      const rich = LEADERSHIP_2026.find((m) => m.id === r.id);
       return {
         id: r.id,
+        slug: rich?.slug ?? leadershipSlug(r.fullName),
         fullName: r.fullName,
         credentials: r.credentials ?? null,
         role: r.role,
         category: category === "HERITAGE" || category === "DIRECTORATE" ? category : "TRUSTEE",
         group,
         bio: r.bio,
+        tagline: rich?.tagline ?? null,
+        fullBio: rich?.fullBio,
+        highlights: rich?.highlights,
+        stats: rich?.stats,
         tenure: r.tenure,
-        imageUrl: r.imageUrl,
+        imageUrl: r.imageUrl ?? rich?.imageUrl ?? null,
         displayOrder: r.displayOrder ?? 0,
       };
     });
