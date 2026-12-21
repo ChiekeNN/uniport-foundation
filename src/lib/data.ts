@@ -99,7 +99,7 @@ export async function getLeadership(): Promise<LeadershipDTO[]> {
         id: r.id,
         slug: rich?.slug ?? leadershipSlug(r.fullName),
         fullName: r.fullName,
-        credentials: r.credentials ?? null,
+        credentials: r.credentials ?? rich?.credentials ?? null,
         role: r.role,
         category:
           category === "HERITAGE" || category === "DIRECTORATE" || category === "ADVISORY"
