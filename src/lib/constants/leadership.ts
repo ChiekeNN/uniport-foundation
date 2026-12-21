@@ -10,11 +10,21 @@ import type { LeadershipDTO, LeadershipGroup } from "@/types/database";
  *      Executive Directorate, and Founding Stewards & Past Directors
  *
  * Order of precedence inside the UI is `displayOrder`, then `fullName`.
- * Within the Board, the Pro-Chancellor (Chairman of Council) is seated first,
- * followed by the Vice-Chancellor (Institutional Patron).
+ * Within the Board, the Vice-Chancellor (Institutional Patron) is seated first.
  * Do not renumber historical records below 100 — the archive is intentionally
  * sorted after the active 2026 officeholders.
  */
+
+/**
+ * Records deliberately retired from every public listing. `getLeadership`
+ * filters these out even if a stale database row still exists, and
+ * `supabase/seed.sql` deletes the corresponding rows when next run.
+ * Sen. Mao Arukwe Ohuabunwa (20260002…002) was removed at the Foundation's
+ * request.
+ */
+export const REMOVED_LEADERSHIP_IDS: readonly string[] = [
+  "20260002-0000-4000-a000-000000000002",
+];
 
 export const LEADERSHIP_GROUPS: {
   id: LeadershipGroup;
@@ -43,20 +53,6 @@ export const LEADERSHIP_GROUPS: {
 
 export const LEADERSHIP_2026: LeadershipDTO[] = [
   // ───────────────────────── ACTIVE 2026 — BOARD OF TRUSTEES ─────────────────────────
-  {
-    id: "20260002-0000-4000-a000-000000000002",
-    slug: "mao-arukwe-ohuabunwa",
-    fullName: "Senator Mao Arukwe Ohuabunwa",
-    credentials: "PhD, KSC, DSSRS",
-    role: "Pro-Chancellor & Chairman, 17th Governing Council",
-    category: "TRUSTEE",
-    group: "BOARD_OF_TRUSTEES",
-    tagline: "Institutional governance and strategic oversight for the University in its Golden Jubilee era.",
-    bio: "Pro-Chancellor and Chairman of the 17th Governing Council of the University of Port Harcourt, providing institutional governance and strategic oversight alongside the Foundation's Board of Trustees.",
-    tenure: "17th Governing Council",
-    imageUrl: null,
-    displayOrder: 1,
-  },
   {
     id: "20260001-0000-4000-a000-000000000001",
     slug: "chike-princewill-rewhuamwhu-chike",

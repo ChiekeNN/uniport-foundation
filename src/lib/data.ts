@@ -15,7 +15,7 @@ import type {
   StewardshipReportDTO,
 } from "@/types/database";
 import { FALLBACK_CAMPAIGNS, FALLBACK_LEADERSHIP, FALLBACK_REPORTS, FALLBACK_WALL } from "./fallback";
-import { LEADERSHIP_2026, leadershipSlug } from "./constants/leadership";
+import { LEADERSHIP_2026, REMOVED_LEADERSHIP_IDS, leadershipSlug } from "./constants/leadership";
 
 function toCampaignDTO(row: typeof campaigns.$inferSelect): CampaignDTO {
   let tiers: NamingTier[] = [];
@@ -83,8 +83,12 @@ export async function getLeadership(): Promise<LeadershipDTO[]> {
       .from(leadershipMembers)
       .where(eq(leadershipMembers.isActive, true))
       .orderBy(asc(leadershipMembers.displayOrder));
-    if (!rows.length) return FALLBACK_LEADERSHIP;
-    return rows.map((r) => {
+    // Retired records never surface publicly, even if a stale DB row remains
+    // (the seed deletes them; this guard covers databases not yet re-seeded).
+    const removed = new Set(REMOVED_LEADERSHIP_IDS);
+    const visibleRows = rows.filter((r) => !removed.has(r.id));
+    if (!visibleRows.length) return FALLBACK_LEADERSHIP;
+    return visibleRows.map((r) => {
       const category = (r.category ?? "TRUSTEE") as LeadershipDTO["category"];
       const group = (r.group ?? (category === "DIRECTORATE" ? "DIRECTORATE" : "BOARD_OF_TRUSTEES")) as LeadershipDTO["group"];
       // Extended profile content (long biography, highlights, stats, portrait)

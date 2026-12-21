@@ -449,8 +449,6 @@ function build(file, meta, sections) {
 /* ────────────────────────────── content ────────────────────────────── */
 
 const ORG = {
-  board: "Senator Mao Arukwe Ohuabunwa",
-  boardTitle: "Pro-Chancellor & Chairman, 17th Governing Council",
   patron: "Prof. Chike Princewill Rewhuamwhu Chike",
   patronTitle: "10th Vice-Chancellor & Institutional Patron",
 };
@@ -588,7 +586,7 @@ const docs = [
       { kind: "h2", text: "Stewardship, assurance and governance" },
       {
         kind: "p",
-        text: `The Foundation is governed by a Board of Trustees chaired by the Pro-Chancellor, ${ORG.board} (${ORG.boardTitle}), with the Vice-Chancellor, ${ORG.patron} (${ORG.patronTitle}), as Institutional Patron. The Directorate operates from the University Advancement Centre at Delta Park, and reports to the Board quarterly.`,
+        text: `The Foundation is governed by a Board of Trustees, with the Vice-Chancellor, ${ORG.patron} (${ORG.patronTitle}), as Institutional Patron. The Directorate operates from the University Advancement Centre at Delta Park, and reports to the Board quarterly.`,
       },
       {
         kind: "bullets",
