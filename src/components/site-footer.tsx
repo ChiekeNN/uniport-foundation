@@ -61,7 +61,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-3 text-sm text-slate-400">
             <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-[#D6A419]" /> University Advancement Centre Building, Delta Park, UNIPORT, East-West Road, PMB 5323, Choba, Port Harcourt, Nigeria</li>
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 text-[#D6A419]" /> advancement@uniport.edu.ng</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-[#D6A419]" /> +234 (0) 84 XXX XXX</li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-[#D6A419]" /> <a className="hover:text-[#D6A419] transition" href="tel:+2348053277794">+234 805 327 7794</a></li>
           </ul>
         </div>
       </div>
