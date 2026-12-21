@@ -174,53 +174,71 @@ values
     'Executive Director, University of Port Harcourt Foundation (UPHF)',
     'DIRECTORATE', 'DIRECTORATE',
     'Professor of Documentary Film and pioneer Head of the Department of Film and Multimedia Studies at UNIPORT. A full Professor since 2020 who has taught for 19 years, he now leads the Foundation from the University Advancement Centre, Delta Park — driving endowment growth, alumni relations, corporate CSR partnerships, and donor stewardship.',
-    'Executive Director, UPHF · 2025/2026 – present', 4, true
+    'Executive Director, UPHF · 2026 – present', 4, true
   ),
   -- ── INSTITUTIONAL HERITAGE · DIRECTORS OF THE FOUNDATION (LINE OF SUCCESSION) ──
+  (
+    '20260115-0000-4000-a000-000000000115',
+    'Prof. Mbuk B. Ebong',
+    'KSJ',
+    'Pioneer Director, University Advancement Centre (UAC)',
+    'HERITAGE', 'PAST_DIRECTORS',
+    'The pioneer Director of the University Advancement Centre (UAC), serving 2000–2010 — founding head of UNIPORT''s advancement work, in whose tenure the 2002 MacArthur Foundation catalyst took root.',
+    '2000–2010', 110, true
+  ),
+  (
+    '20260116-0000-4000-a000-000000000116',
+    'Prof. Andrew I. Jeo',
+    null,
+    '2nd Director, University Advancement Centre (UAC)',
+    'HERITAGE', 'PAST_DIRECTORS',
+    'Second Director of the University Advancement Centre (UAC), serving 2010–2012 — carrying the advancement model from the 2002 MacArthur catalyst toward the Foundation''s incorporation in 2013.',
+    '2010–2012', 111, true
+  ),
   (
     '20260103-0000-4000-a000-000000000103',
     'Prof. (Mrs.) Ngozi Nma Odu',
     null,
-    'Pioneer / First Acting Executive Director, UPHF',
+    '1st Acting Executive Director, UPHF',
     'HERITAGE', 'PAST_DIRECTORS',
-    'Professor of Food and Public Health Microbiology who served as the Foundation''s first Acting Executive Director following its establishment. Later Deputy Governor of Rivers State.',
-    'Pioneer term · from the 2013 incorporation', 110, true
+    'Professor of Food and Public Health Microbiology. Served as Acting Director of the University Advancement Centre (2012–2014) and as the Foundation''s first Acting Executive Director (2014–2015). Later Deputy Governor of Rivers State.',
+    '2012–2014 (UAC) · 2014–2015 (UPHF)', 112, true
   ),
   (
     '20260104-0000-4000-a000-000000000104',
     'Prof. Henry E. Alapiki',
     null,
-    'Executive Director / Director, UPHF',
+    'Executive Director, UPHF',
     'HERITAGE', 'PAST_DIRECTORS',
     'Professor of Political Science and former Dean of the Faculty of Social Sciences. Listed as Executive Director / Director of UPHF in the University''s 31st Convocation Brochure (2014/2015 & 2015/2016 sessions) and on the Institute of Petroleum Studies (IPS) Governing Board. Expanded the MacArthur and Nigeria Higher Education Foundation (NHEF) partnerships that anchored early advancement capacity building.',
-    'c. 2015–2017', 111, true
+    '2015–2020', 113, true
   ),
   (
     '20260110-0000-4000-a000-000000000110',
     'Prof. Chukwudi Ochi Onyeaso',
     'BDS, FWACS, FMCDS',
-    'Director, UPHF (2020–2022)',
+    'Executive Director, UPHF (2020–2022)',
     'HERITAGE', 'PAST_DIRECTORS',
-    'Professor of Orthodontics and Dentistry who served as Director of the Foundation during the 2021 administration, as documented in official UNIPORT/OWSD institutional briefings. Subsequently appointed Deputy Vice-Chancellor (Administration & Advancement) of the University.',
-    'c. 2020–2022 · now DVC (Administration & Advancement)', 112, true
+    'Professor of Orthodontics and Dentistry who served as Executive Director of the Foundation during the 2021 administration, as documented in official UNIPORT/OWSD institutional briefings. Subsequently appointed Deputy Vice-Chancellor (Administration & Advancement) of the University.',
+    '2020–2022 · now DVC (Administration & Advancement)', 114, true
   ),
   (
     '20260105-0000-4000-a000-000000000105',
     'Prof. Leo C. Osuji',
-    null,
-    'Director, UPHF (2022–2024)',
+    'FAS',
+    'Executive Director, UPHF (2022–2024)',
     'HERITAGE', 'PAST_DIRECTORS',
-    'Professor of Industrial and Environmental Chemistry. Served as Director of the Foundation and represented UPHF on the Governing Board of the Institute of Petroleum and Energy Studies (IPES).',
-    'c. 2022–2024', 113, true
+    'Professor of Industrial and Environmental Chemistry. Served as Executive Director of the Foundation and represented UPHF on the Governing Board of the Institute of Petroleum and Energy Studies (IPES).',
+    '2022–2024', 115, true
   ),
   (
     '20260106-0000-4000-a000-000000000106',
     'Prof. Uzoma D. Chima',
     'B.For, MF, PhD',
-    'Director, UPHF (2024–2025)',
+    'Executive Director, UPHF (2024–2025)',
     'HERITAGE', 'PAST_DIRECTORS',
-    'Professor of Forestry and Wildlife Management. Listed as Director of the University of Port Harcourt Foundation in the University''s 35th Convocation Brochure (published July 2025 for the 2021/2022 & 2022/2023 sessions). Currently the Senate Representative on the University''s 17th Governing Council.',
-    '2024–2025 · 35th Convocation cycle', 114, true
+    'Professor of Forestry and Wildlife Management. Listed as Executive Director of the University of Port Harcourt Foundation in the University''s 35th Convocation Brochure (published July 2025 for the 2021/2022 & 2022/2023 sessions). Currently the Senate Representative on the University''s 17th Governing Council.',
+    '2024–2025 · 35th Convocation cycle', 116, true
   )
 on conflict (id) do update set
   full_name = excluded.full_name,
@@ -233,12 +251,20 @@ on conflict (id) do update set
   display_order = excluded.display_order,
   is_active = excluded.is_active;
 
--- Director's portrait: served from /public so convocation photography ships with the site
+-- Portraits: served from /public so plaque photography ships with the site
 -- (extended profile fields — full biography, highlights, stats — live in
 -- src/lib/constants/leadership.ts and are merged by id in getLeadership).
 update leadership_members
 set image_url = '/leadership/friday-nwafor.jpg'
 where id = '20260004-0000-4000-a000-000000000004';
+
+update leadership_members set image_url = '/leadership/mbuk-b-ebong.jpg'        where id = '20260115-0000-4000-a000-000000000115';
+update leadership_members set image_url = '/leadership/andrew-i-jeo.jpg'        where id = '20260116-0000-4000-a000-000000000116';
+update leadership_members set image_url = '/leadership/ngozi-nma-odu.jpg'       where id = '20260103-0000-4000-a000-000000000103';
+update leadership_members set image_url = '/leadership/henry-e-alapiki.jpg'     where id = '20260104-0000-4000-a000-000000000104';
+update leadership_members set image_url = '/leadership/chukwudi-ochi-onyeaso.jpg' where id = '20260110-0000-4000-a000-000000000110';
+update leadership_members set image_url = '/leadership/leo-c-osuji.jpg'         where id = '20260105-0000-4000-a000-000000000105';
+update leadership_members set image_url = '/leadership/uzoma-d-chima.jpg'       where id = '20260106-0000-4000-a000-000000000106';
 
 -- Retired record — not an Institutional Patron.
 delete from leadership_members where id = '20260003-0000-4000-a000-000000000003';

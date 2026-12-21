@@ -237,7 +237,7 @@ export function GovernanceSection({
                 Line of succession — directors of UPHF
               </p>
               <p className="text-[11px] text-slate-400">
-                Chronological · “c.” marks terms reconstructed from convocation brochures
+                Chronological · UAC = University Advancement Centre, the Foundation's founding home
               </p>
             </div>
             <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
