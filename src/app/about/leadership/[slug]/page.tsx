@@ -21,7 +21,7 @@ export const revalidate = 120;
 const GROUP_LABEL: Record<string, string> = {
   BOARD_OF_TRUSTEES: "Institutional Patrons & Board of Trustees",
   DIRECTORATE: "Executive Directorate",
-  PAST_DIRECTORS: "Founding Trustees & Past Directors",
+  PAST_DIRECTORS: "Past Directors",
 };
 
 export function generateStaticParams() {

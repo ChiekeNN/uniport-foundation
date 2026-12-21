@@ -63,7 +63,7 @@ on conflict (slug) do update set
 -- ============================================================
 -- Groups: BOARD_OF_TRUSTEES (institutional patrons & trustees),
 --         DIRECTORATE (University Advancement Centre), PAST_DIRECTORS (heritage archive:
---         founding incorporated trustees from RC 61670 + the directors' line of succession).
+--         the directors' line of succession).
 -- IDs are deterministic so re-running this seed updates in place instead of duplicating.
 -- Requires migration 002_leadership_2026.sql (adds credentials + "group").
 
@@ -101,52 +101,6 @@ values
     'DIRECTORATE', 'DIRECTORATE',
     'Professor of Documentary Film and pioneer Head of the Department of Film and Multimedia Studies at UNIPORT. A full Professor since 2020 who has taught for 19 years, he now leads the Foundation from the University Advancement Centre, Delta Park — driving endowment growth, alumni relations, corporate CSR partnerships, and donor stewardship.',
     'Director, UPHF · 2025/2026 – present', 4, true
-  ),
--- ── INSTITUTIONAL HERITAGE · FOUNDING INCORPORATED TRUSTEES (RC 61670) ──
-  (
-    '20260101-0000-4000-a000-000000000101',
-    'Prof. Nimi Dimkpa Briggs',
-    null,
-    'Founding Incorporated Trustee & 5th Vice-Chancellor (Late)',
-    'HERITAGE', 'PAST_DIRECTORS',
-    'Founding Incorporated Trustee of the Foundation and 5th Vice-Chancellor of the University of Port Harcourt. Spearheaded the 2002 MacArthur Foundation Advancement Centre initiative — the intervention still remembered on campus as the “UNIPORT Miracle” — and signed the Foundation into being at its CAC incorporation on 5 June 2013.',
-    'Vice-Chancellor 2000–2005 · Trustee from 2013', 101, true
-  ),
-  (
-    '20260102-0000-4000-a000-000000000102',
-    'Rev. (Dr.) Walter Patrick Eneji',
-    null,
-    'Founding Incorporated Trustee',
-    'HERITAGE', 'PAST_DIRECTORS',
-    'Founding Incorporated Trustee of the University of Port Harcourt Foundation, named in the CAC registry at the 2013 incorporation that established the Foundation as an independent fiduciary trust under RC 61670.',
-    'Trustee from 2013', 102, true
-  ),
-  (
-    '20260107-0000-4000-a000-000000000107',
-    'Prof. Joseph Atubokiki Ajienka',
-    null,
-    'Founding Incorporated Trustee & 7th Vice-Chancellor',
-    'HERITAGE', 'PAST_DIRECTORS',
-    '7th Vice-Chancellor of the University of Port Harcourt (2010–2015) and a founding Incorporated Trustee of the Foundation, presiding over the University at the moment UPHF was incorporated on 5 June 2013.',
-    'Vice-Chancellor 2010–2015 · Trustee from 2013', 107, true
-  ),
-  (
-    '20260108-0000-4000-a000-000000000108',
-    'Dr. Emmanuel Egbogah',
-    null,
-    'Founding Incorporated Trustee & Benefactor',
-    'HERITAGE', 'PAST_DIRECTORS',
-    'Petroleum geologist, benefactor of the University and founding Incorporated Trustee of the Foundation, listed as a board member in the public CAC registry for RC 61670.',
-    'Trustee from 2013', 108, true
-  ),
-  (
-    '20260109-0000-4000-a000-000000000109',
-    'Mrs. Matilda Nnodim',
-    null,
-    'Founding Incorporated Trustee & Former Registrar',
-    'HERITAGE', 'PAST_DIRECTORS',
-    'Former Registrar of the University of Port Harcourt and a founding Incorporated Trustee of the Foundation, named in the public CAC registry for RC 61670.',
-    'Trustee from 2013', 109, true
   ),
   -- ── INSTITUTIONAL HERITAGE · DIRECTORS OF THE FOUNDATION (LINE OF SUCCESSION) ──
   (
@@ -218,6 +172,16 @@ delete from leadership_members where id = '20260003-0000-4000-a000-000000000003'
 -- Removed from the Board of Trustees listings at the Foundation's request
 -- (also filtered from public listings in getLeadership until this seed runs).
 delete from leadership_members where id = '20260002-0000-4000-a000-000000000002';
+
+-- Founding Incorporated Trustee records (RC 61670) removed entirely at the
+-- Foundation's request (also filtered from public listings in getLeadership).
+delete from leadership_members where id in (
+  '20260101-0000-4000-a000-000000000101',
+  '20260102-0000-4000-a000-000000000102',
+  '20260107-0000-4000-a000-000000000107',
+  '20260108-0000-4000-a000-000000000108',
+  '20260109-0000-4000-a000-000000000109'
+);
 
 -- ============================================================
 -- STEWARDSHIP REPORTS

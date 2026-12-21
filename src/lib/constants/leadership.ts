@@ -7,7 +7,7 @@ import type { LeadershipDTO, LeadershipGroup } from "@/types/database";
  *   1. `src/lib/fallback.ts` → FALLBACK_LEADERSHIP (renders before Supabase/Postgres is wired)
  *   2. `supabase/seed.sql` → `leadership_members` (mirrors these records 1:1 by deterministic UUID)
  *   3. `/about#governance` → Institutional Patrons & Board of Trustees,
- *      Executive Directorate, and Founding Stewards & Past Directors
+ *      Executive Directorate, and Past Directors
  *
  * Order of precedence inside the UI is `displayOrder`, then `fullName`.
  * Within the Board, the Vice-Chancellor (Institutional Patron) is seated first.
@@ -24,6 +24,12 @@ import type { LeadershipDTO, LeadershipGroup } from "@/types/database";
  */
 export const REMOVED_LEADERSHIP_IDS: readonly string[] = [
   "20260002-0000-4000-a000-000000000002",
+  // Founding Incorporated Trustee records (RC 61670) retired entirely:
+  "20260101-0000-4000-a000-000000000101",
+  "20260102-0000-4000-a000-000000000102",
+  "20260107-0000-4000-a000-000000000107",
+  "20260108-0000-4000-a000-000000000108",
+  "20260109-0000-4000-a000-000000000109",
 ];
 
 export const LEADERSHIP_GROUPS: {
@@ -45,9 +51,9 @@ export const LEADERSHIP_GROUPS: {
   },
   {
     id: "PAST_DIRECTORS",
-    label: "Founding Trustees & Past Directors (2002–Present)",
+    label: "Past Directors (2002–Present)",
     caption:
-      "Institutional heritage archive: the Incorporated Trustees named in the CAC registry at the 2013 incorporation, and the directors whose stewardship carried the Advancement model from the 2002 MacArthur catalyst to the present day.",
+      "Institutional heritage archive: the directors whose stewardship carried the Advancement model from the 2002 MacArthur catalyst to the present day.",
   },
 ];
 
@@ -111,74 +117,6 @@ export const LEADERSHIP_2026: LeadershipDTO[] = [
     tenure: "Director, UPHF · 2025/2026 – present",
     imageUrl: "/leadership/friday-nwafor.jpg",
     displayOrder: 4,
-  },
-
-  // ───────────────────────── INSTITUTIONAL HERITAGE — FOUNDING INCORPORATED TRUSTEES ─────────────────────────
-  // Named in the CAC registry at incorporation on 5 June 2013 (RC 61670).
-  {
-    id: "20260101-0000-4000-a000-000000000101",
-    slug: "nimi-dimkpa-briggs",
-    fullName: "Prof. Nimi Dimkpa Briggs",
-    credentials: null,
-    role: "Founding Incorporated Trustee & 5th Vice-Chancellor (Late)",
-    category: "HERITAGE",
-    group: "PAST_DIRECTORS",
-    bio: "Founding Incorporated Trustee of the Foundation and 5th Vice-Chancellor of the University of Port Harcourt. Spearheaded the 2002 MacArthur Foundation Advancement Centre initiative — the intervention still remembered on campus as the “UNIPORT Miracle” — and signed the Foundation into being at its CAC incorporation on 5 June 2013.",
-    tenure: "Vice-Chancellor 2000–2005 · Trustee from 2013",
-    imageUrl: null,
-    displayOrder: 101,
-  },
-  {
-    id: "20260102-0000-4000-a000-000000000102",
-    slug: "walter-patrick-eneji",
-    fullName: "Rev. (Dr.) Walter Patrick Eneji",
-    credentials: null,
-    role: "Founding Incorporated Trustee",
-    category: "HERITAGE",
-    group: "PAST_DIRECTORS",
-    bio: "Founding Incorporated Trustee of the University of Port Harcourt Foundation, named in the CAC registry at the 2013 incorporation that established the Foundation as an independent fiduciary trust under RC 61670.",
-    tenure: "Trustee from 2013",
-    imageUrl: null,
-    displayOrder: 102,
-  },
-  {
-    id: "20260107-0000-4000-a000-000000000107",
-    slug: "joseph-atubokiki-ajienka",
-    fullName: "Prof. Joseph Atubokiki Ajienka",
-    credentials: null,
-    role: "Founding Incorporated Trustee & 7th Vice-Chancellor",
-    category: "HERITAGE",
-    group: "PAST_DIRECTORS",
-    bio: "7th Vice-Chancellor of the University of Port Harcourt (2010–2015) and a founding Incorporated Trustee of the Foundation, presiding over the University at the moment UPHF was incorporated on 5 June 2013.",
-    tenure: "Vice-Chancellor 2010–2015 · Trustee from 2013",
-    imageUrl: null,
-    displayOrder: 107,
-  },
-  {
-    id: "20260108-0000-4000-a000-000000000108",
-    slug: "emmanuel-egbogah",
-    fullName: "Dr. Emmanuel Egbogah",
-    credentials: null,
-    role: "Founding Incorporated Trustee & Benefactor",
-    category: "HERITAGE",
-    group: "PAST_DIRECTORS",
-    bio: "Petroleum geologist, benefactor of the University and founding Incorporated Trustee of the Foundation, listed as a board member in the public CAC registry for RC 61670.",
-    tenure: "Trustee from 2013",
-    imageUrl: null,
-    displayOrder: 108,
-  },
-  {
-    id: "20260109-0000-4000-a000-000000000109",
-    slug: "matilda-nnodim",
-    fullName: "Mrs. Matilda Nnodim",
-    credentials: null,
-    role: "Founding Incorporated Trustee & Former Registrar",
-    category: "HERITAGE",
-    group: "PAST_DIRECTORS",
-    bio: "Former Registrar of the University of Port Harcourt and a founding Incorporated Trustee of the Foundation, named in the public CAC registry for RC 61670.",
-    tenure: "Trustee from 2013",
-    imageUrl: null,
-    displayOrder: 109,
   },
 
   // ───────────────────────── INSTITUTIONAL HERITAGE — DIRECTORS OF THE FOUNDATION ─────────────────────────
