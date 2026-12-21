@@ -97,10 +97,10 @@ values
   (
     '20260011-0000-4000-a000-00000000011',
     'Dr. Stanley Lawson',
-    'B.Sc. Geology · M.Sc. Petroleum Geology · MBA Finance · Ph.D. Business Administration',
+    null,
     'Chairman, Advisory Board',
     'ADVISORY', 'ADVISORY_BOARD',
-    'Chairman of the Advisory Board. A geologist and drilling engineer who rose through banking and finance to Managing Director/Chief Executive of African Express Bank, then served as NNPC''s Chief Financial Officer (2004–2009). He now consults on oil and gas financing.',
+    'Chairman of the Advisory Board of the University of Port Harcourt Foundation.',
     null, 24, true
   ),
   (
@@ -259,7 +259,6 @@ set image_url = '/leadership/friday-nwafor.jpg'
 where id = '20260004-0000-4000-a000-000000000004';
 
 update leadership_members set image_url = '/leadership/chike-princewill-rewhuamwhu-chike.jpg' where id = '20260001-0000-4000-a000-000000000001';
-update leadership_members set image_url = '/leadership/stanley-lawson.jpg' where id = '20260011-0000-4000-a000-000000000011';
 
 update leadership_members set image_url = '/leadership/mbuk-b-ebong.jpg'        where id = '20260115-0000-4000-a000-000000000115';
 update leadership_members set image_url = '/leadership/andrew-i-jeo.jpg'        where id = '20260116-0000-4000-a000-000000000116';
