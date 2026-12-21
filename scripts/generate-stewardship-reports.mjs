@@ -492,7 +492,7 @@ const docs = [
       },
       {
         kind: "p",
-        text: "None of this is the work of one office. The Board of Trustees, under the Pro-Chancellor and led by the Vice-Chancellor as Institutional Patron, held the line on ring-fencing. Class-set reunion committees did the unglamorous work of persuading peers. Corporate partners accepted milestone-certified releases rather than lump-sum transfers. This report is, in the end, a record of their discipline.",
+        text: "None of this is the work of one office. The Vice-Chancellor as Institutional Patron, with the Advisory Board, held the line on ring-fencing. Class-set reunion committees did the unglamorous work of persuading peers. Corporate partners accepted milestone-certified releases rather than lump-sum transfers. This report is, in the end, a record of their discipline.",
       },
       { kind: "p", text: "Prof. Uzoma D. Chima", bold: true },
       { kind: "p", text: "Director, University of Port Harcourt Foundation (2024–2025)", size: 8.5 },
@@ -586,7 +586,7 @@ const docs = [
       { kind: "h2", text: "Stewardship, assurance and governance" },
       {
         kind: "p",
-        text: `The Foundation is governed by a Board of Trustees, with the Vice-Chancellor, ${ORG.patron} (${ORG.patronTitle}), as Institutional Patron. The Directorate operates from the University Advancement Centre at Delta Park, and reports to the Board quarterly.`,
+        text: `The Foundation is governed with the Vice-Chancellor, ${ORG.patron} (${ORG.patronTitle}), as Institutional Patron, advised by its Advisory Board. The Executive Directorate operates from the University Advancement Centre at Delta Park, and reports to the Institutional Patron and Advisory Board quarterly.`,
       },
       {
         kind: "bullets",
@@ -614,7 +614,7 @@ const docs = [
       subtitle: "Independent external audit opinion, statement of financial position and fund-by-fund accounting.",
       period: "For the year ended 31 December 2024",
       closing:
-        "These statements are published so that any donor, trustee or regulator can follow a naira from the moment it is given to the moment it is spent. Questions may be put to the Directorate at any time.",
+        "These statements are published so that any donor, adviser or regulator can follow a naira from the moment it is given to the moment it is spent. Questions may be put to the Directorate at any time.",
       blurb:
         "Prepared in accordance with the reporting framework adopted at incorporation, and presented fund by fund so that no donor's gift is commingled with another's purpose.",
       stats: [
@@ -643,7 +643,7 @@ const docs = [
       {
         kind: "callout",
         title: "Preview edition",
-        body: "This is a demonstration copy prepared for the Foundation's website preview. The executed statements, signed auditor's report and management letter are issued separately to the Board of Trustees.",
+        body: "This is a demonstration copy prepared for the Foundation's website preview. The executed statements, signed auditor's report and management letter are issued separately to the Institutional Patron and Advisory Board.",
       },
 
       { kind: "h2", text: "Statement of financial position" },
@@ -756,12 +756,12 @@ const docs = [
       { kind: "p", text: "5. Related-party transactions", bold: true },
       {
         kind: "p",
-        text: "Transactions with members of the Board of Trustees and the Directorate are conducted at arm's length and disclosed to the Audit Committee. No trustee received remuneration from the Foundation during the year.",
+        text: "Transactions with the Institutional Patron, Advisory Board members and the Executive Directorate are conducted at arm's length and disclosed to the Audit Committee. No Advisory Board member received remuneration from the Foundation during the year.",
       },
       { kind: "p", text: "6. Going concern", bold: true },
       {
         kind: "p",
-        text: "The trustees have assessed the Foundation's ability to continue as a going concern and are satisfied that it has adequate resources to do so for the foreseeable future.",
+        text: "The Institutional Patron and Advisory Board have assessed the Foundation's ability to continue as a going concern and are satisfied that it has adequate resources to do so for the foreseeable future.",
       },
     ],
   },
@@ -976,7 +976,7 @@ const docs = [
       {
         kind: "callout",
         title: "Preview edition",
-        body: "Demonstration copy prepared for the website preview. The executed statements and signed auditor's report are issued separately to the Board of Trustees.",
+        body: "Demonstration copy prepared for the website preview. The executed statements and signed auditor's report are issued separately to the Institutional Patron and Advisory Board.",
       },
 
       { kind: "h2", text: "Statement of financial position" },
@@ -1140,7 +1140,7 @@ const docs = [
       {
         kind: "bullets",
         items: [
-          "Investment policy approved by the Board of Trustees; reviewed annually.",
+          "Investment policy approved by the Institutional Patron and Advisory Board; reviewed annually.",
           "Custody, valuation and performance measurement by independent third parties.",
           "No leverage, no derivatives beyond hedging of currency exposure.",
           "Annual external audit; interim statements unaudited and marked as such.",

@@ -61,11 +61,12 @@ on conflict (slug) do update set
 -- ============================================================
 -- LEADERSHIP — 2026 INSTITUTIONAL & FOUNDATION UPDATE
 -- ============================================================
--- Groups: BOARD_OF_TRUSTEES (institutional patrons & trustees),
+-- Groups: BOARD_OF_TRUSTEES (Institutional Patron; legacy internal key), ADVISORY_BOARD,
 --         DIRECTORATE (University Advancement Centre), PAST_DIRECTORS (heritage archive:
 --         the directors' line of succession).
 -- IDs are deterministic so re-running this seed updates in place instead of duplicating.
--- Requires migration 002_leadership_2026.sql (adds credentials + "group").
+-- Requires migrations 002_leadership_2026.sql (credentials + "group") and
+-- 003_advisory_board.sql (ADVISORY_BOARD group / ADVISORY category).
 
 -- Clear superseded pre-2026 placeholder records by name (legacy rows had random UUIDs).
 delete from leadership_members
@@ -81,7 +82,7 @@ where full_name in (
 insert into leadership_members
   (id, full_name, credentials, role, category, "group", bio, tenure, display_order, is_active)
 values
-  -- ── ACTIVE 2026 · INSTITUTIONAL PATRONS & BOARD OF TRUSTEES ──
+  -- ── ACTIVE 2026 · INSTITUTIONAL PATRON ──
   -- Order: Vice-Chancellor (Institutional Patron) first
   (
     '20260001-0000-4000-a000-000000000001',
@@ -91,6 +92,79 @@ values
     'TRUSTEE', 'BOARD_OF_TRUSTEES',
     'Professor of Cardiovascular and Tissue Perfusion Physiology and three-time Commissioner for Health in Rivers State. Inaugurated in July 2026 as the 10th Vice-Chancellor of UNIPORT, championing the "Shared Vision for a Globally Respected University" and an Eight-Point Strategic Agenda focused on technological innovation, impactful research, societal relevance, and sustainable development.',
     'Assumed Office: July 2026', 2, true
+  ),
+  -- ── ACTIVE 2026 · ADVISORY BOARD ──
+  (
+    '20260011-0000-4000-a000-00000000011',
+    'Dr. Stanley Lawson',
+    null,
+    'Chairman, Advisory Board',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Chairman of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 24, true
+  ),
+  (
+    '20260012-0000-4000-a000-00000000012',
+    'Shedrack Akalokwo Esq.',
+    null,
+    'Alternate Chairman, Advisory Board',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Alternate Chairman of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 25, true
+  ),
+  (
+    '20260013-0000-4000-a000-00000000013',
+    'Dr. Andy Wabali',
+    null,
+    'Advisory Board Member',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Member of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 26, true
+  ),
+  (
+    '20260014-0000-4000-a000-00000000014',
+    'HRH. Otonye Efebo',
+    null,
+    'Advisory Board Member',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Member of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 27, true
+  ),
+  (
+    '20260015-0000-4000-a000-00000000015',
+    'Prof. Innocent Barikor',
+    null,
+    'Advisory Board Member',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Member of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 28, true
+  ),
+  (
+    '20260016-0000-4000-a000-00000000016',
+    'Dr. Paterson Ogon',
+    null,
+    'Advisory Board Member',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Member of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 29, true
+  ),
+  (
+    '20260017-0000-4000-a000-00000000017',
+    'Dr. Gift Worlu',
+    null,
+    'Advisory Board Member',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Member of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 30, true
+  ),
+  (
+    '20260018-0000-4000-a000-00000000018',
+    'Mr. Joseph Akedesuo',
+    null,
+    'Advisory Board Member',
+    'ADVISORY', 'ADVISORY_BOARD',
+    'Member of the Advisory Board of the University of Port Harcourt Foundation.',
+    null, 31, true
   ),
   -- ── ACTIVE 2026 · EXECUTIVE DIRECTORATE ──
   (
@@ -166,14 +240,14 @@ update leadership_members
 set image_url = '/leadership/friday-nwafor.jpg'
 where id = '20260004-0000-4000-a000-000000000004';
 
--- Retired from the Board of Trustees — not an Institutional Patron.
+-- Retired record — not an Institutional Patron.
 delete from leadership_members where id = '20260003-0000-4000-a000-000000000003';
 
--- Removed from the Board of Trustees listings at the Foundation's request
+-- Removed from public listings at the Foundation's request
 -- (also filtered from public listings in getLeadership until this seed runs).
 delete from leadership_members where id = '20260002-0000-4000-a000-000000000002';
 
--- Founding Incorporated Trustee records (RC 61670) removed entirely at the
+-- Founding Incorporated records (RC 61670) removed entirely at the
 -- Foundation's request (also filtered from public listings in getLeadership).
 delete from leadership_members where id in (
   '20260101-0000-4000-a000-000000000101',

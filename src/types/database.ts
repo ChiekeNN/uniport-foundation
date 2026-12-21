@@ -53,11 +53,17 @@ export interface DonorWallEntry {
   createdAt: string;
 }
 
+/**
+ * Governance groups. NOTE: "BOARD_OF_TRUSTEES" / "TRUSTEE" are legacy internal
+ * database keys retained for compatibility with existing rows — every display
+ * label reads "Institutional Patron" (UPHF currently has no Trustees).
+ */
 export type LeadershipGroup =
   | "BOARD_OF_TRUSTEES"
+  | "ADVISORY_BOARD"
   | "DIRECTORATE"
   | "PAST_DIRECTORS";
-export type LeadershipCategory = "TRUSTEE" | "DIRECTORATE" | "HERITAGE";
+export type LeadershipCategory = "TRUSTEE" | "ADVISORY" | "DIRECTORATE" | "HERITAGE";
 
 export interface LeadershipProfileStat {
   value: string;

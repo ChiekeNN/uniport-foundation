@@ -56,8 +56,8 @@ export const leadershipMembers = pgTable("leadership_members", {
   fullName: text("full_name").notNull(),
   credentials: text("credentials"),
   role: text("role").notNull(),
-  category: text("category").notNull().default("TRUSTEE"), // TRUSTEE | DIRECTORATE | HERITAGE
-  group: text("group").notNull().default("BOARD_OF_TRUSTEES"), // BOARD_OF_TRUSTEES | DIRECTORATE | PAST_DIRECTORS
+  category: text("category").notNull().default("TRUSTEE"), // TRUSTEE (legacy Patron key) | ADVISORY | DIRECTORATE | HERITAGE
+  group: text("group").notNull().default("BOARD_OF_TRUSTEES"), // BOARD_OF_TRUSTEES (legacy Patron key) | ADVISORY_BOARD | DIRECTORATE | PAST_DIRECTORS
   bio: text("bio").notNull().default(""),
   tenure: text("tenure"),
   imageUrl: text("image_url"),

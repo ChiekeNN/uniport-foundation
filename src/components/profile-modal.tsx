@@ -84,8 +84,9 @@ function getServerSnapshot(): string | null {
 }
 
 const GROUP_EYEBROW: Record<LeadershipDTO["group"], string> = {
-  BOARD_OF_TRUSTEES: "Institutional Patron & Trustee",
-  DIRECTORATE: "Executive Directorate",
+  BOARD_OF_TRUSTEES: "Institutional Patron",
+  ADVISORY_BOARD: "Advisory Board",
+  DIRECTORATE: "Executive Director",
   PAST_DIRECTORS: "Past Director",
 };
 

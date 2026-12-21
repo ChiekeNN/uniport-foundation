@@ -6,7 +6,7 @@ import type { LeadershipDTO, LeadershipGroup } from "@/types/database";
  * Single source of truth for UPHF governance. This array powers:
  *   1. `src/lib/fallback.ts` → FALLBACK_LEADERSHIP (renders before Supabase/Postgres is wired)
  *   2. `supabase/seed.sql` → `leadership_members` (mirrors these records 1:1 by deterministic UUID)
- *   3. `/about#governance` → Institutional Patrons & Board of Trustees,
+ *   3. `/about#governance` → Institutional Patron, Advisory Board,
  *      Executive Directorate, and Past Directors
  *
  * Order of precedence inside the UI is `displayOrder`, then `fullName`.
@@ -24,7 +24,7 @@ import type { LeadershipDTO, LeadershipGroup } from "@/types/database";
  */
 export const REMOVED_LEADERSHIP_IDS: readonly string[] = [
   "20260002-0000-4000-a000-000000000002",
-  // Founding Incorporated Trustee records (RC 61670) retired entirely:
+  // Founding Incorporated records (RC 61670) retired entirely:
   "20260101-0000-4000-a000-000000000101",
   "20260102-0000-4000-a000-000000000102",
   "20260107-0000-4000-a000-000000000107",
@@ -39,9 +39,15 @@ export const LEADERSHIP_GROUPS: {
 }[] = [
   {
     id: "BOARD_OF_TRUSTEES",
-    label: "Institutional Patrons & Board of Trustees",
+    label: "Institutional Patron",
     caption:
-      "The 2026 principal institutional anchors of the University of Port Harcourt, seated on the Foundation's Board of Trustees as patrons and fiduciary overseers.",
+      "The 2026 principal institutional anchor of the University of Port Harcourt, seated as the Foundation's Institutional Patron and fiduciary overseer.",
+  },
+  {
+    id: "ADVISORY_BOARD",
+    label: "Advisory Board",
+    caption:
+      "Distinguished advisers to the Foundation — counsel and oversight, seated under the Institutional Patron. Portraits to follow.",
   },
   {
     id: "DIRECTORATE",
@@ -58,7 +64,7 @@ export const LEADERSHIP_GROUPS: {
 ];
 
 export const LEADERSHIP_2026: LeadershipDTO[] = [
-  // ───────────────────────── ACTIVE 2026 — BOARD OF TRUSTEES ─────────────────────────
+  // ───────────────────────── ACTIVE 2026 — INSTITUTIONAL PATRON ─────────────────────────
   {
     id: "20260001-0000-4000-a000-000000000001",
     slug: "chike-princewill-rewhuamwhu-chike",
@@ -72,6 +78,111 @@ export const LEADERSHIP_2026: LeadershipDTO[] = [
     tenure: "Assumed Office: July 2026",
     imageUrl: null,
     displayOrder: 2,
+  },
+  // ───────────────────────── ACTIVE 2026 — ADVISORY BOARD ─────────────────────────
+  {
+    id: "20260011-0000-4000-a000-000000000011",
+    slug: "stanley-lawson",
+    fullName: "Dr. Stanley Lawson",
+    credentials: null,
+    role: "Chairman, Advisory Board",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Chairman of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 24,
+  },
+  {
+    id: "20260012-0000-4000-a000-000000000012",
+    slug: "shedrack-akalokwo",
+    fullName: "Shedrack Akalokwo Esq.",
+    credentials: null,
+    role: "Alternate Chairman, Advisory Board",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Alternate Chairman of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 25,
+  },
+  {
+    id: "20260013-0000-4000-a000-000000000013",
+    slug: "andy-wabali",
+    fullName: "Dr. Andy Wabali",
+    credentials: null,
+    role: "Advisory Board Member",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Member of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 26,
+  },
+  {
+    id: "20260014-0000-4000-a000-000000000014",
+    slug: "otonye-efebo",
+    fullName: "HRH. Otonye Efebo",
+    credentials: null,
+    role: "Advisory Board Member",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Member of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 27,
+  },
+  {
+    id: "20260015-0000-4000-a000-000000000015",
+    slug: "innocent-barikor",
+    fullName: "Prof. Innocent Barikor",
+    credentials: null,
+    role: "Advisory Board Member",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Member of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 28,
+  },
+  {
+    id: "20260016-0000-4000-a000-000000000016",
+    slug: "paterson-ogon",
+    fullName: "Dr. Paterson Ogon",
+    credentials: null,
+    role: "Advisory Board Member",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Member of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 29,
+  },
+  {
+    id: "20260017-0000-4000-a000-000000000017",
+    slug: "gift-worlu",
+    fullName: "Dr. Gift Worlu",
+    credentials: null,
+    role: "Advisory Board Member",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Member of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 30,
+  },
+  {
+    id: "20260018-0000-4000-a000-000000000018",
+    slug: "joseph-akedesuo",
+    fullName: "Mr. Joseph Akedesuo",
+    credentials: null,
+    role: "Advisory Board Member",
+    category: "ADVISORY",
+    group: "ADVISORY_BOARD",
+    bio: "Member of the Advisory Board of the University of Port Harcourt Foundation.",
+    tenure: null,
+    imageUrl: null,
+    displayOrder: 31,
   },
   // ───────────────────────── ACTIVE 2026 — EXECUTIVE DIRECTORATE ─────────────────────────
   {
@@ -198,7 +309,7 @@ export const LEADERSHIP_2026: LeadershipDTO[] = [
  */
 export function leadershipSlug(fullName: string): string {
   return fullName
-    .replace(/^(Prof\.|Professor|Senator|Rev\.\s*\(Dr\.\)|Mrs\.|Dr\.)\s+/i, "")
+    .replace(/^(Prof\.|Professor|Senator|Rev\.\s*\(Dr\.\)|Mrs\.|Mr\.|HRH\.|Dr\.)\s+/i, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
@@ -223,10 +334,10 @@ export function leadershipByGroup(
 
 /**
  * Heritage split: the archive holds two different populations, and they read
- * better apart — the Incorporated Trustees who called the Foundation into being
- * in 2013, and the directors who have run it since.
+ * better apart — founding records from the 2013 incorporation, and the
+ * directors who have run the Foundation since.
  */
-export function isFoundingTrustee(member: LeadershipDTO): boolean {
+export function isFoundingRecord(member: LeadershipDTO): boolean {
   return /founding/i.test(member.role);
 }
 
@@ -235,7 +346,7 @@ export function isFoundingTrustee(member: LeadershipDTO): boolean {
  * Director (who lives in the DIRECTORATE group, not the archive).
  */
 export function directorsSuccession(leaders: LeadershipDTO[]): LeadershipDTO[] {
-  const past = leadershipByGroup(leaders, "PAST_DIRECTORS").filter((m) => !isFoundingTrustee(m));
+  const past = leadershipByGroup(leaders, "PAST_DIRECTORS").filter((m) => !isFoundingRecord(m));
   const sitting = leadershipByGroup(leaders, "DIRECTORATE");
   return [...past, ...sitting];
 }

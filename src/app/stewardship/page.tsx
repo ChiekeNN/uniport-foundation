@@ -28,7 +28,7 @@ export default async function StewardshipPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14">
-        <SectionHeading eyebrow="The Charter" title="Donor Stewardship Charter" lede="Adopted by the Board of Trustees. Every gift — from ₦5,000 to ₦500M — is governed identically." />
+        <SectionHeading eyebrow="The Charter" title="Donor Stewardship Charter" lede="Adopted under the Institutional Patron and Advisory Board. Every gift — from ₦5,000 to ₦500M — is governed identically." />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {CHARTER.map((c, i) => (
             <Card key={c.t} className="p-6 flex gap-4">

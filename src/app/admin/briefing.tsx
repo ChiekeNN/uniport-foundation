@@ -296,8 +296,8 @@ export function BoardBriefing() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-white/75">
               Verified intake, gift pipeline, fund utilisation and stewardship compliance for the
-              2026 Golden Jubilee administration. Prepared for the Board of Trustees and
-              University Management.
+              2026 Golden Jubilee administration. Prepared for the Institutional Patron,
+              Advisory Board and University Management.
             </p>
           </div>
 

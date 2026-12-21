@@ -13,7 +13,8 @@ import {
 } from "@/lib/constants/leadership";
 
 const GROUP_ANCHORS = {
-  BOARD_OF_TRUSTEES: "governance-trustees",
+  BOARD_OF_TRUSTEES: "governance-patron",
+  ADVISORY_BOARD: "governance-advisory",
   DIRECTORATE: "governance-directorate",
   PAST_DIRECTORS: "governance-heritage",
 } as const;
@@ -42,10 +43,16 @@ function MemberCard({
   tone,
 }: {
   member: LeadershipDTO;
-  tone: "trustee" | "directorate" | "heritage";
+  tone: "patron" | "advisory" | "directorate" | "heritage";
 }) {
   const roleTone =
-    tone === "trustee" ? "text-[#D6A419]" : tone === "directorate" ? "text-[#0C76B4]" : "text-slate-500";
+    tone === "patron"
+      ? "text-[#D6A419]"
+      : tone === "directorate"
+        ? "text-[#0C76B4]"
+        : tone === "advisory"
+          ? "text-[#173377]"
+          : "text-slate-500";
   const size = tone === "heritage" ? "text-base" : "text-lg";
 
   return (
@@ -98,10 +105,11 @@ function MemberCard({
 /**
  * Governance & Leadership (2026) — shared between the homepage and /about#governance.
  *
- * Renders three stacked, anchor-linked sections:
- *   1. Institutional Patrons & Board of Trustees
- *   2. Executive Directorate (University Advancement Centre)
- *   3. Past Directors (2002–Present)
+ * Renders four stacked, anchor-linked sections:
+ *   1. Institutional Patron
+ *   2. Advisory Board
+ *   3. Executive Directorate (University Advancement Centre)
+ *   4. Past Directors (2002–Present)
  *
  * Every card opens that member's full profile (see ProfileModalHost), and a
  * `?member=<slug>` deep link opens a profile directly on page load.
@@ -121,13 +129,17 @@ export function GovernanceSection({
   idPrefix?: string;
 }) {
   const anch = (key: keyof typeof GROUP_ANCHORS) => `${idPrefix}${GROUP_ANCHORS[key]}`;
-  const trustees = leadershipByGroup(leaders, "BOARD_OF_TRUSTEES");
+  const captionFor = (id: (typeof LEADERSHIP_GROUPS)[number]["id"]) =>
+    LEADERSHIP_GROUPS.find((g) => g.id === id)?.caption ?? "";
+  const patrons = leadershipByGroup(leaders, "BOARD_OF_TRUSTEES");
+  const advisory = leadershipByGroup(leaders, "ADVISORY_BOARD");
   const directorate = leadershipByGroup(leaders, "DIRECTORATE");
   const heritage = leadershipByGroup(leaders, "PAST_DIRECTORS");
   const succession = directorsSuccession(leaders);
 
   const tabs = [
-    { key: "BOARD_OF_TRUSTEES" as const, label: "Institutional Patrons & Board of Trustees", count: trustees.length },
+    { key: "BOARD_OF_TRUSTEES" as const, label: "Institutional Patron", count: patrons.length },
+    { key: "ADVISORY_BOARD" as const, label: "Advisory Board", count: advisory.length },
     { key: "DIRECTORATE" as const, label: "Executive Directorate", count: directorate.length },
     { key: "PAST_DIRECTORS" as const, label: "Past Directors", count: heritage.length },
   ];
@@ -140,7 +152,7 @@ export function GovernanceSection({
             Governance &amp; Leadership • 2026
           </p>
           <h2 className="mt-3 font-serif text-3xl md:text-4xl text-[#173377] leading-tight">
-            Institutional Patrons, Executive Directorate &amp; Institutional Heritage
+            Institutional Patron, Advisory Board, Executive Directorate &amp; Institutional Heritage
           </h2>
           <p className="mt-4 text-slate-600 leading-relaxed">
             Fiduciary leadership drawn from UNIPORT&apos;s most distinguished scholars and
@@ -169,26 +181,39 @@ export function GovernanceSection({
         portrait, a name in the line of succession — to read their full profile in the viewer.
       </p>
 
-      {/* 1 — Institutional Patrons & Board of Trustees */}
-      {trustees.length ? (
+      {/* 1 — Institutional Patron */}
+      {patrons.length ? (
         <div id={anch("BOARD_OF_TRUSTEES")} className="mt-12 scroll-mt-28">
-          <h3 className="font-serif text-2xl text-[#173377]">1. Institutional Patrons &amp; Board of Trustees</h3>
-          <p className="mt-2 max-w-3xl text-sm text-slate-600">{LEADERSHIP_GROUPS[0].caption}</p>
+          <h3 className="font-serif text-2xl text-[#173377]">1. Institutional Patron</h3>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600">{captionFor("BOARD_OF_TRUSTEES")}</p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {trustees.map((m) => (
-              <MemberCard key={m.id} member={m} tone="trustee" />
+            {patrons.map((m) => (
+              <MemberCard key={m.id} member={m} tone="patron" />
             ))}
           </div>
         </div>
       ) : null}
 
-      {/* 2 — Executive Directorate */}
+      {/* 2 — Advisory Board */}
+      {advisory.length ? (
+        <div id={anch("ADVISORY_BOARD")} className="mt-14 scroll-mt-28">
+          <h3 className="font-serif text-2xl text-[#173377]">2. Advisory Board</h3>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600">{captionFor("ADVISORY_BOARD")}</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {advisory.map((m) => (
+              <MemberCard key={m.id} member={m} tone="advisory" />
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {/* 3 — Executive Directorate */}
       {directorate.length ? (
         <div id={anch("DIRECTORATE")} className="mt-14 scroll-mt-28">
           <h3 className="font-serif text-2xl text-[#173377]">
-            2. Executive Directorate (University Advancement Centre)
+            3. Executive Directorate (University Advancement Centre)
           </h3>
-          <p className="mt-2 max-w-3xl text-sm text-slate-600">{LEADERSHIP_GROUPS[1].caption}</p>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600">{captionFor("DIRECTORATE")}</p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {directorate.map((m) => (
               <MemberCard key={m.id} member={m} tone="directorate" />
@@ -197,13 +222,13 @@ export function GovernanceSection({
         </div>
       ) : null}
 
-      {/* 3 — Past Directors */}
+      {/* 4 — Past Directors */}
       {heritage.length ? (
         <div id={anch("PAST_DIRECTORS")} className="mt-14 scroll-mt-28">
           <h3 className="font-serif text-2xl text-[#173377]">
-            3. Directors of the Foundation (2013–Present)
+            4. Directors of the Foundation (2013–Present)
           </h3>
-          <p className="mt-2 max-w-3xl text-sm text-slate-600">{LEADERSHIP_GROUPS[2].caption}</p>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600">{captionFor("PAST_DIRECTORS")}</p>
 
           {/* Line of succession */}
           <div className="mt-8">
