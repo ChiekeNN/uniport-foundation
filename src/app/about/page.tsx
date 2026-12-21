@@ -97,13 +97,6 @@ export default async function AboutPage() {
                 accounts, external audit, and public reporting as constitutional
                 obligations, not courtesies.
               </p>
-              <p>
-                The register of <strong>Incorporated Trustees</strong> was signed by
-                {" "}Prof. Nimi Dimkpa Briggs (5th Vice-Chancellor), Prof. Joseph
-                Atubokiki Ajienka (7th Vice-Chancellor), Dr. Emmanuel Egbogah
-                (benefactor), Rev. (Dr.) Walter Patrick Eneji and Mrs. Matilda
-                Nnodim (Former Registrar).
-              </p>
               <h3 className="font-serif text-2xl text-[#173377] pt-2">2013 to today: the directors</h3>
               <p>
                 Six directors have carried the Foundation since incorporation:{" "}

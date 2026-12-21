@@ -86,7 +86,7 @@ function getServerSnapshot(): string | null {
 const GROUP_EYEBROW: Record<LeadershipDTO["group"], string> = {
   BOARD_OF_TRUSTEES: "Institutional Patron & Trustee",
   DIRECTORATE: "Executive Directorate",
-  PAST_DIRECTORS: "Founding Trustee & Past Director",
+  PAST_DIRECTORS: "Past Director",
 };
 
 export function ProfileModalHost({ leaders }: { leaders: LeadershipDTO[] }) {

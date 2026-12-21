@@ -7,10 +7,8 @@ import { cn } from "@/lib/utils";
 import { LeadershipAvatar } from "@/components/leadership-avatar";
 import { ProfileModalHost, openLeadershipProfile } from "@/components/profile-modal";
 import {
-  INCORPORATION,
   LEADERSHIP_GROUPS,
   directorsSuccession,
-  isFoundingTrustee,
   leadershipByGroup,
 } from "@/lib/constants/leadership";
 
@@ -103,7 +101,7 @@ function MemberCard({
  * Renders three stacked, anchor-linked sections:
  *   1. Institutional Patrons & Board of Trustees
  *   2. Executive Directorate (University Advancement Centre)
- *   3. Founding Stewards & Past Directors (2002–Present)
+ *   3. Past Directors (2002–Present)
  *
  * Every card opens that member's full profile (see ProfileModalHost), and a
  * `?member=<slug>` deep link opens a profile directly on page load.
@@ -126,13 +124,12 @@ export function GovernanceSection({
   const trustees = leadershipByGroup(leaders, "BOARD_OF_TRUSTEES");
   const directorate = leadershipByGroup(leaders, "DIRECTORATE");
   const heritage = leadershipByGroup(leaders, "PAST_DIRECTORS");
-  const founding = heritage.filter(isFoundingTrustee);
   const succession = directorsSuccession(leaders);
 
   const tabs = [
     { key: "BOARD_OF_TRUSTEES" as const, label: "Institutional Patrons & Board of Trustees", count: trustees.length },
     { key: "DIRECTORATE" as const, label: "Executive Directorate", count: directorate.length },
-    { key: "PAST_DIRECTORS" as const, label: "Founding Trustees & Directors", count: heritage.length },
+    { key: "PAST_DIRECTORS" as const, label: "Past Directors", count: heritage.length },
   ];
 
   return (
@@ -200,15 +197,15 @@ export function GovernanceSection({
         </div>
       ) : null}
 
-      {/* 3 — Founding Trustees & Directors */}
+      {/* 3 — Past Directors */}
       {heritage.length ? (
         <div id={anch("PAST_DIRECTORS")} className="mt-14 scroll-mt-28">
           <h3 className="font-serif text-2xl text-[#173377]">
-            3. Founding Trustees &amp; Directors of the Foundation (2013–Present)
+            3. Directors of the Foundation (2013–Present)
           </h3>
           <p className="mt-2 max-w-3xl text-sm text-slate-600">{LEADERSHIP_GROUPS[2].caption}</p>
 
-          {/* 3a — line of succession */}
+          {/* Line of succession */}
           <div className="mt-8">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D6A419]">
@@ -273,25 +270,6 @@ export function GovernanceSection({
             </ol>
           </div>
 
-          {/* 3b — incorporated trustees (RC 61670) */}
-          <div className="mt-10">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D6A419]">
-                Incorporated Trustees — {INCORPORATION.rcNumber}
-              </p>
-              <p className="text-[11px] text-slate-400">
-                Registered with the {INCORPORATION.body} on {INCORPORATION.date}
-              </p>
-            </div>
-            <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {founding.map((m) => (
-                <MemberCard key={m.id} member={m} tone="heritage" />
-              ))}
-            </div>
-            <p className="mt-4 max-w-3xl text-[11px] leading-relaxed text-slate-400">
-              {INCORPORATION.note}
-            </p>
-          </div>
         </div>
       ) : null}
 
