@@ -88,7 +88,7 @@ export async function getLeadership(): Promise<LeadershipDTO[]> {
     const removed = new Set(REMOVED_LEADERSHIP_IDS);
     const visibleRows = rows.filter((r) => !removed.has(r.id));
     if (!visibleRows.length) return FALLBACK_LEADERSHIP;
-    return visibleRows.map((r) => {
+    const mapped: LeadershipDTO[] = visibleRows.map((r) => {
       const category = (r.category ?? "TRUSTEE") as LeadershipDTO["category"];
       const group = (r.group ?? (category === "DIRECTORATE" ? "DIRECTORATE" : "BOARD_OF_TRUSTEES")) as LeadershipDTO["group"];
       // Extended profile content (long biography, highlights, stats, portrait)
@@ -101,7 +101,10 @@ export async function getLeadership(): Promise<LeadershipDTO[]> {
         fullName: r.fullName,
         credentials: r.credentials ?? null,
         role: r.role,
-        category: category === "HERITAGE" || category === "DIRECTORATE" ? category : "TRUSTEE",
+        category:
+          category === "HERITAGE" || category === "DIRECTORATE" || category === "ADVISORY"
+            ? category
+            : "TRUSTEE",
         group,
         bio: r.bio,
         tagline: rich?.tagline ?? null,
@@ -113,6 +116,14 @@ export async function getLeadership(): Promise<LeadershipDTO[]> {
         displayOrder: r.displayOrder ?? 0,
       };
     });
+    // Advisory Board records are repo-managed additions: until migration 003
+    // + seed have run against this database they may be missing from the DB,
+    // so append any not yet present rather than hiding the whole board.
+    const presentIds = new Set(mapped.map((m) => m.id));
+    const missingAdvisory = LEADERSHIP_2026.filter(
+      (m) => m.group === "ADVISORY_BOARD" && !presentIds.has(m.id) && !removed.has(m.id)
+    ).map((m) => ({ ...m }));
+    return [...mapped, ...missingAdvisory];
   } catch {
     return FALLBACK_LEADERSHIP;
   }

@@ -19,7 +19,8 @@ import { cn } from "@/lib/utils";
 export const revalidate = 120;
 
 const GROUP_LABEL: Record<string, string> = {
-  BOARD_OF_TRUSTEES: "Institutional Patrons & Board of Trustees",
+  BOARD_OF_TRUSTEES: "Institutional Patron",
+  ADVISORY_BOARD: "Advisory Board",
   DIRECTORATE: "Executive Directorate",
   PAST_DIRECTORS: "Past Directors",
 };

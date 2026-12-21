@@ -187,11 +187,11 @@ export const ACTIVITY: ActivityEvent[] = [
   { id: "a5", date: "2026-11-05", title: "Golden Jubilee Gala Committee inaugurated", detail: "22-member committee constituted; 14 February 2027 date confirmed.", kind: "governance" },
   { id: "a6", date: "2026-10-31", title: "Q3 stewardship bulletin published", detail: "Distributed to all 1,684 verified donors with fund-by-fund accounting.", kind: "compliance" },
   { id: "a7", date: "2026-10-24", title: "1,284 scholars confirmed for 2026/27", detail: "Need-testing completed with Student Affairs; 386 new scholars admitted.", kind: "programme" },
-  { id: "a8", date: "2026-10-18", title: "Board of Trustees extraordinary session", detail: "Endowment investment policy and ring-fencing protocol ratified.", kind: "governance" },
+  { id: "a8", date: "2026-10-18", title: "Advisory Board extraordinary session", detail: "Endowment investment policy and ring-fencing protocol ratified.", kind: "governance" },
 ];
 
 export const UPCOMING = [
-  { date: "2026-12-05", label: "Board of Trustees quarterly meeting", place: "Advancement Centre, Delta Park" },
+  { date: "2026-12-05", label: "Advisory Board quarterly meeting", place: "Advancement Centre, Delta Park" },
   { date: "2027-01-12", label: "External audit field work begins", place: "FY2026 statutory audit" },
   { date: "2027-02-14", label: "Golden Jubilee Gala & Donor Wall unveiling", place: "Delta Park, UNIPORT" },
   { date: "2027-03-03", label: "Q1 scholarship tranche release", place: "1,284 scholars" },

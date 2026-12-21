@@ -11,14 +11,18 @@ export function leadershipInitials(name: string): string {
     .replace(/^Senator\s+/, "")
     .replace(/^Rev\.\s+\(Dr\.\)\s+/, "")
     .replace(/^Mrs\.\s+/, "")
+    .replace(/^Mr\.\s+/, "")
+    .replace(/^HRH\.\s+/, "")
     .replace(/^Dr\.\s+/, "");
   const parts = clean.split(" ").filter(Boolean);
   return ((parts[0]?.charAt(0) ?? "") + (parts[1]?.charAt(0) ?? "")).toUpperCase();
 }
 
 const TONES = {
-  trustee:
+  patron:
     "bg-gradient-to-br from-[#173377] to-[#0C76B4] text-[#D6A419] ring-[#173377]/15",
+  advisory:
+    "bg-gradient-to-br from-[#0C76B4] to-[#173377] text-white ring-[#0C76B4]/30",
   directorate:
     "bg-gradient-to-br from-[#D6A419] to-[#8A6300] text-white ring-[#D6A419]/40",
   heritage: "border border-[#173377]/20 bg-white text-[#173377] ring-[#173377]/10",

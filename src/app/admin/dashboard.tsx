@@ -257,8 +257,8 @@ function LeadershipEditor() {
       <form onSubmit={submit} className="mt-4 grid gap-4 sm:grid-cols-2">
         <Field label="Full name"><input required className={inputCls} value={form.fullName} onChange={set("fullName")} /></Field>
         <Field label="Role"><input required className={inputCls} value={form.role} onChange={set("role")} /></Field>
-        <Field label="Category"><select className={selectCls} value={form.category} onChange={set("category")}><option>TRUSTEE</option><option>DIRECTORATE</option></select></Field>
-        <Field label="Tenure / order"><input className={inputCls} value={form.tenure} onChange={set("tenure")} placeholder="Trustee" /></Field>
+        <Field label="Category"><select className={selectCls} value={form.category} onChange={set("category")}><option value="TRUSTEE">Institutional Patron</option><option value="ADVISORY">Advisory Board</option><option value="DIRECTORATE">Executive Directorate</option><option value="HERITAGE">Past Director</option></select></Field>
+        <Field label="Tenure / order"><input className={inputCls} value={form.tenure} onChange={set("tenure")} placeholder="e.g. Advisory Board" /></Field>
         <div className="sm:col-span-2"><Field label="Bio"><textarea rows={3} className={inputCls} value={form.bio} onChange={set("bio")} /></Field></div>
         {msg ? <p className="sm:col-span-2 rounded-lg bg-slate-100 px-3 py-2 text-sm">{msg}</p> : null}
         <div className="sm:col-span-2"><Button variant="navy">Add profile</Button></div>
