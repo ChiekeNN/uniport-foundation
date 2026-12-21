@@ -22,7 +22,7 @@ export default function ContactPage() {
             <ul className="mt-4 space-y-3 text-sm text-slate-700">
               <li className="flex gap-2.5"><MapPin className="h-5 w-5 shrink-0 text-[#D6A419]" /> <span>University Advancement Centre Building, Delta Park, University of Port Harcourt, East-West Road, PMB 5323, Choba, Port Harcourt, Rivers State, Nigeria</span></li>
               <li className="flex gap-2.5"><Mail className="h-5 w-5 shrink-0 text-[#D6A419]" /> <a className="font-semibold text-[#0C76B4]" href="mailto:advancement@uniport.edu.ng">advancement@uniport.edu.ng</a></li>
-              <li className="flex gap-2.5"><Phone className="h-5 w-5 shrink-0 text-[#D6A419]" /> +234 (0) 84 XXX XXX</li>
+              <li className="flex gap-2.5"><Phone className="h-5 w-5 shrink-0 text-[#D6A419]" /> <a className="font-semibold text-[#0C76B4] hover:text-[#173377]" href="tel:+2348053277794">+234 805 327 7794</a></li>
               <li className="flex gap-2.5"><Clock className="h-5 w-5 shrink-0 text-[#D6A419]" /> Mon–Fri, 8:00–16:00 WAT (excluding public holidays)</li>
             </ul>
           </Card>
