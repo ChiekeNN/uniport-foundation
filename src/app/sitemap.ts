@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { LEADERSHIP_2026 } from "@/lib/constants/leadership";
 
 const SITE_URL =
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -21,10 +22,19 @@ const ROUTES: Array<{ path: string; priority: number; changeFrequency: MetadataR
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return ROUTES.map((r) => ({
-    url: `${SITE_URL}${r.path}`,
+  const leadershipRoutes: MetadataRoute.Sitemap = LEADERSHIP_2026.map((m) => ({
+    url: `${SITE_URL}/about/leadership/${m.slug}`,
     lastModified,
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
+    changeFrequency: "monthly",
+    priority: 0.5,
   }));
+  return [
+    ...ROUTES.map((r) => ({
+      url: `${SITE_URL}${r.path}`,
+      lastModified,
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+    })),
+    ...leadershipRoutes,
+  ];
 }

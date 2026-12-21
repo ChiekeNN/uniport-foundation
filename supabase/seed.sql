@@ -105,10 +105,10 @@ values
   (
     '20260004-0000-4000-a000-000000000004',
     'Prof. Friday Nwafor',
-    'BA, MA, PhD (UPH)',
+    'BA (Theatre Arts) · MA (Film Studies) · PhD (Film Studies) · DGN · FTA',
     'Director, University of Port Harcourt Foundation (UPHF)',
     'DIRECTORATE', 'DIRECTORATE',
-    'Professor of Drama, Theatre and Film Studies (BA, MA, PhD, UPH). Listed as the current Director of the University of Port Harcourt Foundation in the University''s 36th Combined Convocation Brochure (June 2026). Leads day-to-day operations at the University Advancement Centre, Delta Park, driving endowment growth, alumni relations, corporate CSR partnerships, and donor stewardship.',
+    'Professor of Documentary Film and pioneer Head of the Department of Film and Multimedia Studies at UNIPORT. A full Professor since 2020 who has taught for 19 years, he now leads the Foundation from the University Advancement Centre, Delta Park — driving endowment growth, alumni relations, corporate CSR partnerships, and donor stewardship.',
     'Director, UPHF · 2025/2026 – present', 4, true
   ),
 -- ── INSTITUTIONAL HERITAGE · FOUNDING INCORPORATED TRUSTEES (RC 61670) ──
@@ -213,6 +213,13 @@ on conflict (id) do update set
   tenure = excluded.tenure,
   display_order = excluded.display_order,
   is_active = excluded.is_active;
+
+-- Director's portrait: served from /public so convocation photography ships with the site
+-- (extended profile fields — full biography, highlights, stats — live in
+-- src/lib/constants/leadership.ts and are merged by id in getLeadership).
+update leadership_members
+set image_url = '/leadership/friday-nwafor.jpg'
+where id = '20260004-0000-4000-a000-000000000004';
 
 -- Retired from the Board of Trustees — not an Institutional Patron.
 delete from leadership_members where id = '20260003-0000-4000-a000-000000000003';

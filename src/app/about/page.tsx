@@ -17,6 +17,7 @@ import { getLeadership } from "@/lib/data";
 import { Badge, Card, SectionHeading } from "@/components/ui";
 import { STRATEGIC_2026 } from "@/lib/constants/leadership";
 import { GovernanceSection } from "@/components/governance-section";
+import { DirectorSpotlight } from "@/components/director-spotlight";
 
 export const revalidate = 120;
 export const metadata = { title: "About UPHF" };
@@ -40,6 +41,7 @@ const AGENDA_ALIGNMENT = [
 
 export default async function AboutPage() {
   const leaders = await getLeadership();
+  const director = leaders.find((m) => m.group === "DIRECTORATE");
 
   return (
     <div>
@@ -215,6 +217,11 @@ export default async function AboutPage() {
           ))}
         </div>
       </section>
+
+      {/* MEET THE DIRECTOR — spotlight into the full-profile viewer */}
+      <div className="pt-10">
+        <DirectorSpotlight member={director} />
+      </div>
 
       {/* GOVERNANCE */}
       <span id="leadership" className="block scroll-mt-24" aria-hidden="true" />

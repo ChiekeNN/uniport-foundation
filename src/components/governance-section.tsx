@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import type { LeadershipDTO } from "@/types/database";
-import { Card, SectionHeading } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { LeadershipAvatar } from "@/components/leadership-avatar";
+import { ProfileModalHost, openLeadershipProfile } from "@/components/profile-modal";
 import {
   INCORPORATION,
   LEADERSHIP_GROUPS,
@@ -16,16 +20,23 @@ const GROUP_ANCHORS = {
   PAST_DIRECTORS: "governance-heritage",
 } as const;
 
-function Initials({ name }: { name: string }) {
-  const clean = name
-    .replace(/^Prof\.\s+/, "")
-    .replace(/^Professor\s+/, "")
-    .replace(/^Senator\s+/, "")
-    .replace(/^Rev\.\s+\(Dr\.\)\s+/, "")
-    .replace(/^Mrs\.\s+/, "")
-    .replace(/^Dr\.\s+/, "");
-  const parts = clean.split(" ").filter(Boolean);
-  return <>{(parts[0]?.charAt(0) ?? "") + (parts[1]?.charAt(0) ?? "")}</>;
+/**
+ * Every member card is a door into that person's profile: selecting a card
+ * (mouse, touch or keyboard) opens the immersive profile viewer with their
+ * portrait, full biography, highlights and a shareable `?member=` link.
+ */
+function ReadProfileCue({ compact = false }: { compact?: boolean }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 font-bold text-[#0C76B4] transition-colors group-hover:text-[#173377] ${
+        compact ? "mt-3 text-[11px]" : "mt-4 text-xs"
+      }`}
+    >
+      <BookOpen className="h-3.5 w-3.5 text-[#D6A419]" />
+      Read full profile
+      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+    </span>
+  );
 }
 
 function MemberCard({
@@ -35,45 +46,54 @@ function MemberCard({
   member: LeadershipDTO;
   tone: "trustee" | "directorate" | "heritage";
 }) {
-  const badge =
-    tone === "trustee"
-      ? "bg-gradient-to-br from-[#173377] to-[#0C76B4] text-[#D6A419]"
-      : tone === "directorate"
-        ? "bg-gradient-to-br from-[#D6A419] to-[#8A6300] text-white"
-        : "border border-[#173377]/20 bg-white text-[#173377]";
   const roleTone =
     tone === "trustee" ? "text-[#D6A419]" : tone === "directorate" ? "text-[#0C76B4]" : "text-slate-500";
   const size = tone === "heritage" ? "text-base" : "text-lg";
 
   return (
-    <Card
-      className={
-        tone === "heritage"
-          ? "p-6 bg-slate-50 hover:shadow-lg transition"
-          : "p-6 hover:shadow-lg transition"
-      }
+    <button
+      type="button"
+      onClick={() => openLeadershipProfile(member.slug)}
+      aria-haspopup="dialog"
+      aria-label={`Read the full profile of ${member.fullName}, ${member.role}`}
+      className={cn(
+        "uphf-card group block h-full w-full cursor-pointer rounded-2xl border border-slate-200 p-6 text-left shadow-[0_1px_3px_rgba(23,51,119,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6A419]/60 hover:shadow-[0_12px_32px_rgba(23,51,119,0.16)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A419]",
+        tone === "heritage" && "bg-slate-50"
+      )}
     >
-      <span
-        className={`flex ${tone === "heritage" ? "h-12 w-12 text-lg" : "h-14 w-14 text-xl"} items-center justify-center rounded-full font-serif font-bold ${badge}`}
-      >
-        <Initials name={member.fullName} />
+      <span className="flex items-start gap-4">
+        <LeadershipAvatar
+          member={member}
+          tone={tone}
+          className={tone === "heritage" ? "h-12 w-12" : "h-14 w-14"}
+          monogramClassName={tone === "heritage" ? "text-lg" : "text-xl"}
+        />
+        <span className="min-w-0">
+          <span className={`block font-serif ${size} leading-tight text-[#173377]`}>
+            {member.fullName}
+          </span>
+          {member.credentials ? (
+            <span className="mt-1 block text-[11px] font-semibold leading-relaxed tracking-wide text-slate-500">
+              {member.credentials}
+            </span>
+          ) : null}
+          <span
+            className={`mt-1.5 block ${tone === "heritage" ? "text-[11px]" : "text-xs"} font-bold uppercase leading-relaxed tracking-wider ${roleTone}`}
+          >
+            {member.role}
+          </span>
+          {member.tenure ? (
+            <span className="mt-0.5 block text-xs italic text-slate-500">{member.tenure}</span>
+          ) : null}
+        </span>
       </span>
-      <h4 className={`mt-4 font-serif ${size} text-[#173377]`}>{member.fullName}</h4>
-      {member.credentials ? (
-        <p className="mt-1 text-[11px] font-semibold tracking-wide text-slate-500">{member.credentials}</p>
-      ) : null}
-      <p
-        className={`mt-2 ${tone === "heritage" ? "text-[11px]" : "text-xs"} font-bold uppercase tracking-wider ${roleTone}`}
-      >
-        {member.role}
-      </p>
-      {member.tenure ? <p className="mt-1 text-xs text-slate-500 italic">{member.tenure}</p> : null}
-      <p
-        className={`mt-3 ${tone === "heritage" ? "text-[13px]" : "text-sm"} leading-relaxed text-slate-600`}
+      <span
+        className={`mt-3 block ${tone === "heritage" ? "text-[13px]" : "text-sm"} leading-relaxed text-slate-600 line-clamp-3`}
       >
         {member.bio}
-      </p>
-    </Card>
+      </span>
+      <ReadProfileCue compact={tone === "heritage"} />
+    </button>
   );
 }
 
@@ -84,6 +104,9 @@ function MemberCard({
  *   1. Institutional Patrons & Board of Trustees
  *   2. Executive Directorate (University Advancement Centre)
  *   3. Founding Stewards & Past Directors (2002–Present)
+ *
+ * Every card opens that member's full profile (see ProfileModalHost), and a
+ * `?member=<slug>` deep link opens a profile directly on page load.
  */
 export function GovernanceSection({
   leaders,
@@ -115,11 +138,21 @@ export function GovernanceSection({
   return (
     <div>
       {heading ? (
-        <SectionHeading
-          eyebrow="Governance & Leadership • 2026"
-          title="Institutional Patrons, Executive Directorate & Institutional Heritage"
-          lede="Fiduciary leadership drawn from UNIPORT's most distinguished scholars and administrators. Historic officeholders are preserved in the archive so institutional continuity is visible, not erased. Profiles are maintained by the Advancement office and editable via the admin CMS."
-        />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#D6A419]">
+            Governance &amp; Leadership • 2026
+          </p>
+          <h2 className="mt-3 font-serif text-3xl md:text-4xl text-[#173377] leading-tight">
+            Institutional Patrons, Executive Directorate &amp; Institutional Heritage
+          </h2>
+          <p className="mt-4 text-slate-600 leading-relaxed">
+            Fiduciary leadership drawn from UNIPORT&apos;s most distinguished scholars and
+            administrators. Historic officeholders are preserved in the archive so institutional
+            continuity is visible, not erased. Profiles are maintained by the Advancement office
+            and editable via the admin CMS.
+          </p>
+          <div className="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-[#173377] via-[#0C76B4] to-[#D6A419] mx-auto" />
+        </div>
       ) : null}
 
       {/* Quick-jump tabs */}
@@ -134,11 +167,15 @@ export function GovernanceSection({
           </a>
         ))}
       </div>
+      <p className="mt-4 text-center text-sm text-slate-500">
+        <span className="font-semibold text-[#173377]">Select any member</span> — a card, a
+        portrait, a name in the line of succession — to read their full profile in the viewer.
+      </p>
 
       {/* 1 — Institutional Patrons & Board of Trustees */}
       {trustees.length ? (
         <div id={anch("BOARD_OF_TRUSTEES")} className="mt-12 scroll-mt-28">
-          <h3 className="font-serif text-2xl text-[#173377]">1. Institutional Patrons & Board of Trustees</h3>
+          <h3 className="font-serif text-2xl text-[#173377]">1. Institutional Patrons &amp; Board of Trustees</h3>
           <p className="mt-2 max-w-3xl text-sm text-slate-600">{LEADERSHIP_GROUPS[0].caption}</p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {trustees.map((m) => (
@@ -185,33 +222,51 @@ export function GovernanceSection({
               {succession.map((m, i) => {
                 const sitting = m.group === "DIRECTORATE";
                 return (
-                  <li key={m.id}>
-                    <Card
-                      className={`h-full rounded-xl p-5 ${
-                        sitting ? "!border-[#D6A419]/60 bg-[#FFFBEB]/40" : "border-slate-200"
-                      }`}
+                  <li key={m.id} className="h-full">
+                    <button
+                      type="button"
+                      onClick={() => openLeadershipProfile(m.slug)}
+                      aria-haspopup="dialog"
+                      aria-label={`Read the full profile of ${m.fullName}, ${m.role}`}
+                      className={cn(
+                        "uphf-card group block h-full w-full cursor-pointer rounded-xl border border-slate-200 p-5 text-left shadow-[0_1px_3px_rgba(23,51,119,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D6A419]/60 hover:shadow-[0_12px_32px_rgba(23,51,119,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A419]",
+                        sitting && "!border-[#D6A419]/60 bg-[#FFFBEB]/40"
+                      )}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-[#D6A419]">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#D6A419]">
                           {m.tenure?.split(" · ")[0] ?? `Term ${i + 1}`}
-                        </p>
+                        </span>
                         <span className="text-[10px] font-bold tabular-nums text-slate-300">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                      </div>
-                      <p className="mt-2 font-serif text-base leading-snug text-[#173377]">
-                        {m.fullName}
-                      </p>
-                      <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-wide text-slate-500">
-                        {m.role}
-                      </p>
-                      <p className="mt-2.5 text-[12.5px] leading-relaxed text-slate-600">{m.bio}</p>
+                      </span>
+                      <span className="mt-2 flex items-center gap-3">
+                        <LeadershipAvatar
+                          member={m}
+                          tone={sitting ? "directorate" : "heritage"}
+                          className="h-10 w-10"
+                          monogramClassName="text-sm"
+                        />
+                        <span className="min-w-0">
+                          <span className="block font-serif text-base leading-tight text-[#173377]">
+                            {m.fullName}
+                          </span>
+                          <span className="block text-[10.5px] font-semibold uppercase tracking-wide text-slate-500">
+                            {m.role}
+                          </span>
+                        </span>
+                      </span>
+                      <span className="mt-2.5 block text-[12.5px] leading-relaxed text-slate-600 line-clamp-3">
+                        {m.bio}
+                      </span>
                       {sitting ? (
                         <span className="mt-3 inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
                           In office
                         </span>
                       ) : null}
-                    </Card>
+                      <ReadProfileCue compact />
+                    </button>
                   </li>
                 );
               })}
@@ -250,6 +305,9 @@ export function GovernanceSection({
           </Link>
         </div>
       ) : null}
+
+      {/* Full-profile viewer — opens from any card above (or a ?member= link). */}
+      <ProfileModalHost leaders={leaders} />
     </div>
   );
 }
