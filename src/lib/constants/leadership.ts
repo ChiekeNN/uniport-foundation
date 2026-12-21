@@ -76,7 +76,7 @@ export const LEADERSHIP_2026: LeadershipDTO[] = [
     tagline: "Championing a Shared Vision for a Globally Respected University.",
     bio: "Professor of Cardiovascular and Tissue Perfusion Physiology and three-time Commissioner for Health in Rivers State. Inaugurated in July 2026 as the 10th Vice-Chancellor of UNIPORT, championing the “Shared Vision for a Globally Respected University” and an Eight-Point Strategic Agenda focused on technological innovation, impactful research, societal relevance, and sustainable development.",
     tenure: "Assumed Office: July 2026",
-    imageUrl: null,
+    imageUrl: "/leadership/chike-princewill-rewhuamwhu-chike.jpg",
     displayOrder: 2,
   },
   // ───────────────────────── ACTIVE 2026 — ADVISORY BOARD ─────────────────────────

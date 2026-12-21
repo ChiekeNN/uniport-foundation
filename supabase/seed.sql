@@ -258,6 +258,8 @@ update leadership_members
 set image_url = '/leadership/friday-nwafor.jpg'
 where id = '20260004-0000-4000-a000-000000000004';
 
+update leadership_members set image_url = '/leadership/chike-princewill-rewhuamwhu-chike.jpg' where id = '20260001-0000-4000-a000-000000000001';
+
 update leadership_members set image_url = '/leadership/mbuk-b-ebong.jpg'        where id = '20260115-0000-4000-a000-000000000115';
 update leadership_members set image_url = '/leadership/andrew-i-jeo.jpg'        where id = '20260116-0000-4000-a000-000000000116';
 update leadership_members set image_url = '/leadership/ngozi-nma-odu.jpg'       where id = '20260103-0000-4000-a000-000000000103';
