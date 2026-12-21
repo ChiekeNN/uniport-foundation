@@ -82,16 +82,7 @@ insert into leadership_members
   (id, full_name, credentials, role, category, "group", bio, tenure, display_order, is_active)
 values
   -- ── ACTIVE 2026 · INSTITUTIONAL PATRONS & BOARD OF TRUSTEES ──
-  -- Order: Pro-Chancellor (Chairman of Council) → Vice-Chancellor (Institutional Patron)
-  (
-    '20260002-0000-4000-a000-000000000002',
-    'Senator Mao Arukwe Ohuabunwa',
-    'PhD, KSC, DSSRS',
-    'Pro-Chancellor & Chairman, 17th Governing Council',
-    'TRUSTEE', 'BOARD_OF_TRUSTEES',
-    'Pro-Chancellor and Chairman of the 17th Governing Council of the University of Port Harcourt, providing institutional governance and strategic oversight alongside the Foundation''s Board of Trustees.',
-    '17th Governing Council', 1, true
-  ),
+  -- Order: Vice-Chancellor (Institutional Patron) first
   (
     '20260001-0000-4000-a000-000000000001',
     'Prof. Chike Princewill Rewhuamwhu Chike',
@@ -223,6 +214,10 @@ where id = '20260004-0000-4000-a000-000000000004';
 
 -- Retired from the Board of Trustees — not an Institutional Patron.
 delete from leadership_members where id = '20260003-0000-4000-a000-000000000003';
+
+-- Removed from the Board of Trustees listings at the Foundation's request
+-- (also filtered from public listings in getLeadership until this seed runs).
+delete from leadership_members where id = '20260002-0000-4000-a000-000000000002';
 
 -- ============================================================
 -- STEWARDSHIP REPORTS
